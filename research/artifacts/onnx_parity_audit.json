@@ -1,0 +1,60 @@
+{
+  "runtime": "ONNX Runtime 1.20.1 CPU, float32 (not quantized)",
+  "note": "Three bundled sample images per model; not a new held-out benchmark.",
+  "results": [
+    {
+      "model": "b2",
+      "sample": "10169.jpg",
+      "argmax_agreement": 1.0,
+      "max_probability_error": 1.817941665649414e-06
+    },
+    {
+      "model": "b2",
+      "sample": "10815.jpg",
+      "argmax_agreement": 1.0,
+      "max_probability_error": 1.6093254089355469e-06
+    },
+    {
+      "model": "b2",
+      "sample": "6423.jpg",
+      "argmax_agreement": 1.0,
+      "max_probability_error": 1.5497207641601562e-06
+    },
+    {
+      "model": "b0",
+      "sample": "10169.jpg",
+      "argmax_agreement": 1.0,
+      "max_probability_error": 1.6093254089355469e-06
+    },
+    {
+      "model": "b0",
+      "sample": "10815.jpg",
+      "argmax_agreement": 1.0,
+      "max_probability_error": 9.5367431640625e-07
+    },
+    {
+      "model": "b0",
+      "sample": "6423.jpg",
+      "argmax_agreement": 1.0,
+      "max_probability_error": 8.940696716308594e-07
+    },
+    {
+      "model": "compact",
+      "sample": "10169.jpg",
+      "argmax_agreement": 1.0,
+      "max_probability_error": 6.556510925292969e-07
+    },
+    {
+      "model": "compact",
+      "sample": "10815.jpg",
+      "argmax_agreement": 1.0,
+      "max_probability_error": 5.364418029785156e-07
+    },
+    {
+      "model": "compact",
+      "sample": "6423.jpg",
+      "argmax_agreement": 1.0,
+      "max_probability_error": 3.5762786865234375e-07
+    }
+  ]
+}

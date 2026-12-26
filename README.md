@@ -283,3 +283,10 @@ virtual environment's Python executable path. MCP and backend processes are
 separate; both must be running for inference tools to work. When deploying
 remotely, the MCP transport and authentication can be added without changing
 these tool semantics or the existing UI API.
+
+## Hosted deployment (separate demo)
+
+See [deployment/HOSTED.md](deployment/HOSTED.md) for Render + Vercel setup using
+the checksum-pinned, lossless FP32 ONNX model release and the guest workspace.
+The low-memory hosted tier does not run relative depth or SAM GPU inference;
+the full local PyTorch project still supports these separately.

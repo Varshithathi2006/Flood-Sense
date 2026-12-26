@@ -1,13 +1,28 @@
 services:
   - type: web
-    name: floodsense-api
+    name: floodsense-research-api
     runtime: python
-    plan: starter
+    plan: free
+    branch: main
     envVars:
       - key: FLOODSENSE_ENABLE_RESEARCH_B0
         value: "1"
+      - key: FLOODSENSE_RESEARCH_MODEL
+        value: b2
+      - key: FLOODSENSE_ONNX
+        value: "1"
+      - key: FLOODSENSE_CPU_THREADS
+        value: "1"
+      - key: DISABLE_HEAVY_CV
+        value: "1"
+      - key: USE_TFIDF_RAG
+        value: "1"
+      - key: OPENBLAS_NUM_THREADS
+        value: "1"
+      - key: OMP_NUM_THREADS
+        value: "1"
       - key: PYTHON_VERSION
-        value: 3.11.11
-    buildCommand: pip install --upgrade pip && pip install -r requirements.txt
-    startCommand: gunicorn --chdir dashboard server:app --bind 0.0.0.0:$PORT --workers 1 --timeout 600
-    healthCheckPath: /api/status
+        value: "3.11.11"
+    buildCommand: pip install -r requirements-hosted.txt && python deployment/download_models.py
+    startCommand: gunicorn dashboard.server:app --bind 0.0.0.0:$PORT --workers 1 --threads 1 --timeout 300
+    healthCheckPath: /healthz

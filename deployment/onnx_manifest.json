@@ -1,0 +1,17 @@
+{
+  "release": "floodsense-onnx-v1",
+  "files": {
+    "compact_unet.onnx": {
+      "size": 828704,
+      "sha256": "827084045043e9986c871dafe530fc059226014ce7adbe0d11aba49d5d5ee132"
+    },
+    "segformer_b0.onnx": {
+      "size": 15028845,
+      "sha256": "1af0bcf7c0f755e7cbeb5813f0f297bffaa5c0a66847862ad289c76cc624ed8c"
+    },
+    "segformer_b2.onnx": {
+      "size": 109710893,
+      "sha256": "8807d2986244b973725a583a0f10e25d512577e2b5ca0b096a608a0e7cc8f0b0"
+    }
+  }
+}

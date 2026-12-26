@@ -6,6 +6,7 @@ from PIL import Image, ImageOps
 from flask import Blueprint, request, jsonify, send_from_directory
 from research.data import CLASSES, read_mask, confusion, scores, DATASET_URL, DATASET_REVISION
 from research.inference import available_models, segment, ROOT
+from research.onnx_runtime import enabled as hosted_runtime
 from damage_extraction.damage_extractor import CLASS_DISPLAY_COLORS
 
 bp=Blueprint("research",__name__)
@@ -32,7 +33,7 @@ def info():
     for path in sorted((ROOT/"artifacts").glob("*metrics.json"))+sorted((ROOT/"artifacts").glob("*subset.json")):
         reports[path.stem]=json.loads(path.read_text())
     return jsonify(models=available_models(),classes=[{"id":i,"name":CLASSES[i],"color":"#%02x%02x%02x"%COLORS[i]} for i in range(10)],
-        reports=reports,dataset={"name":"FloodNet","source":DATASET_URL,"revision":DATASET_REVISION,"splits":{"train":1445,"validation":450,"test":448},"size":"256 × 192 compact mirror","note":"Publisher-provided splits and labels. Event independence and mirror preparation are not independently verified."})
+        reports=reports,runtime={"mode":"onnx_cpu" if hosted_runtime() else "pytorch","max_megapixels":12 if hosted_runtime() else 36,"max_grid_side":640 if hosted_runtime() else 1536},dataset={"name":"FloodNet","source":DATASET_URL,"revision":DATASET_REVISION,"splits":{"train":1445,"validation":450,"test":448},"size":"256 × 192 compact mirror","note":"Publisher-provided splits and labels. Event independence and mirror preparation are not independently verified."})
 @bp.post("/research/api/segment")
 def analyze():
     model=request.form.get("model","compact")
@@ -46,7 +47,8 @@ def analyze():
             source=Image.open(SAMPLES/f"{sample_id}.jpg")
         elif "image" in request.files:source=Image.open(request.files["image"].stream)
         else:return jsonify(error="Choose an image or a sample"),400
-        if source.width*source.height>36_000_000:return jsonify(error="Image exceeds 36 megapixels"),400
+        limit=12_000_000 if hosted_runtime() else 36_000_000
+        if source.width*source.height>limit:return jsonify(error=f"Image exceeds {limit//1_000_000} megapixels"),400
         image=ImageOps.exif_transpose(source).convert("RGB"); source.close()
     except (OSError,ValueError,Image.DecompressionBombError):return jsonify(error="Unreadable or oversized image"),400
     t=time.perf_counter()

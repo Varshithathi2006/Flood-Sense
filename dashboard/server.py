@@ -250,6 +250,8 @@ def get_segformer():
 
 def get_relative_depth_estimator():
     global depth_estimator_instance
+    if os.environ.get("FLOODSENSE_ONNX") == "1":
+        raise RuntimeError("Relative depth is disabled on the low-memory hosted tier. It remains available in the full local runtime.")
     if depth_estimator_instance is None:
         print("[Model Loader] Initializing Depth Anything V2 Small...")
         depth_module = importlib.import_module("models_benchmark.09_relative_depth")
@@ -354,6 +356,9 @@ def get_sample_dirs():
         os.path.join(FLOODNET_ROOT, "ColorMasks-FloodNetv1", "ColorMasks-TrainSet"),
         os.path.join(FLOODNET_ROOT, "val", "val-label-img"),
     ]
+    bundled = os.path.join(PROJECT_ROOT, "research", "samples")
+    img_candidates.append(bundled)
+    mask_candidates.append(bundled)
     img_dir = next((p for p in img_candidates if os.path.isdir(p)), img_candidates[0])
     mask_dir = next((p for p in mask_candidates if os.path.isdir(p)), mask_candidates[0])
     return img_dir, mask_dir
@@ -548,6 +553,13 @@ def extract_metrics_from_class_mask(class_mask: np.ndarray) -> dict:
 def index():
     return send_from_directory(DASHBOARD_DIR, "index.html")
 
+@app.route("/healthz")
+def healthz():
+    from research.inference import b2_ready
+    if os.environ.get("FLOODSENSE_ONNX") == "1" and not b2_ready():
+        return jsonify(status="unavailable", error="B2 model asset missing"), 503
+    return jsonify(status="ok")
+
 @app.route("/api/status", methods=["GET"])
 def api_status():
     chunks = None
@@ -665,11 +677,14 @@ def api_models():
 def api_samples():
     samples = []
     if os.path.exists(VAL_IMG_DIR) and os.path.exists(VAL_MASK_DIR):
-        img_files = sorted([f for f in os.listdir(VAL_IMG_DIR) if f.endswith(('.jpg', '.png'))])[:8]
+        img_files = sorted([f for f in os.listdir(VAL_IMG_DIR) if f.endswith(('.jpg', '.png')) and not f.endswith(('_mask.png', '_lab.png'))])[:8]
         for img_file in img_files:
             stem = os.path.splitext(img_file)[0]
             mask_file = f"{stem}_lab.png"
             mask_path = os.path.join(VAL_MASK_DIR, mask_file)
+            if not os.path.isfile(mask_path):
+                mask_file = f"{stem}_mask.png"
+                mask_path = os.path.join(VAL_MASK_DIR, mask_file)
             if os.path.exists(mask_path):
                 samples.append({
                     "id": stem,
@@ -785,6 +800,11 @@ def _load_inference_image():
         raise ValueError("Uploaded image file is empty.")
     try:
         with Image.open(io.BytesIO(file_bytes)) as image:
+            limit=12_000_000 if os.environ.get("FLOODSENSE_ONNX") == "1" else 36_000_000
+            if image.width * image.height > limit:
+                raise ValueError(f"Image exceeds {limit//1_000_000} megapixels.")
+            if os.environ.get("FLOODSENSE_ONNX") == "1":
+                image.thumbnail((1536, 1536), Image.Resampling.LANCZOS)
             image.load()
             return image.convert("RGB")
     except (OSError, ValueError) as image_error:
@@ -992,6 +1012,8 @@ def api_analyze():
                     img_pil = Image.open(cand_img).convert("RGB")
                     break
             cand_mask = os.path.join(mask_dir, f"{clean_id}_lab.png")
+            if not os.path.isfile(cand_mask):
+                cand_mask = os.path.join(mask_dir, f"{clean_id}_mask.png")
             if os.path.exists(cand_mask):
                 mask_pil = Image.open(cand_mask).convert("RGB")
                 
@@ -1001,7 +1023,13 @@ def api_analyze():
             if not file_bytes:
                 return jsonify({"status": "error", "error": "Uploaded image file is empty."}), 400
             try:
-                pil_opened = Image.open(io.BytesIO(file_bytes)).convert("RGB")
+                with Image.open(io.BytesIO(file_bytes)) as opened:
+                    limit=12_000_000 if os.environ.get("FLOODSENSE_ONNX") == "1" else 36_000_000
+                    if opened.width * opened.height > limit:
+                        raise ValueError(f"Image exceeds {limit//1_000_000} megapixels.")
+                    if os.environ.get("FLOODSENSE_ONNX") == "1":
+                        opened.thumbnail((1536,1536), Image.Resampling.LANCZOS)
+                    pil_opened = opened.convert("RGB")
             except Exception as img_err:
                 return jsonify({"status": "error", "error": f"Invalid image file: {img_err}"}), 400
                 

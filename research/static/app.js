@@ -177,7 +177,8 @@ window.addEventListener("resize",fitEditor);
 async function init(){
  try{
   const res=await fetch("/research/api/info");if(!res.ok)throw new Error("Backend unavailable");info=await res.json();
-  $("status").textContent="Backend connected";
+  $("status").textContent=info.runtime?.mode==="onnx_cpu"?"Hosted · FP32 ONNX CPU":"Backend connected";
+  if(info.runtime?.mode==="onnx_cpu")document.querySelector("#drop small").textContent="JPEG, PNG or WebP · 25 MB · 12 megapixels max";
   for(const m of info.models){const opt=document.createElement("option");opt.value=m.id;opt.textContent=m.name+(m.ready?"":" (not configured)");opt.disabled=!m.ready;$("model").append(opt);}
   $("model").value=info.models.find(m=>m.ready)?.id||"";modelChanged();
   for(const c of info.classes){const option=document.createElement("option");option.value=c.id;option.textContent=c.name.replaceAll("-"," ");$("brushClass").append(option);const el=document.createElement("div"),sw=document.createElement("span");sw.className="swatch";sw.style.background=c.color;el.append(sw,document.createTextNode("  "+c.name.replaceAll("-"," ")));$("taxonomy").append(el);}

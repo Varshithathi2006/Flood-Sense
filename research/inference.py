@@ -5,6 +5,7 @@ import json
 import numpy as np
 from PIL import Image
 from research.data import CLASSES
+from research import onnx_runtime
 
 ROOT=Path(__file__).resolve().parent
 COMPACT=ROOT/"artifacts"/"compact_unet.pt"
@@ -30,7 +31,7 @@ def _checkpoint_ready(path):
 
 def b2_ready():
     # Never imply a partially trained or unverified artifact is deployment ready.
-    if not _checkpoint_ready(B2) or not B2_REPORT.is_file(): return False
+    if not (onnx_runtime.ready("b2") if onnx_runtime.enabled() else _checkpoint_ready(B2)) or not B2_REPORT.is_file(): return False
     try:
         r=json.loads(B2_REPORT.read_text())
         return (r.get("status","").startswith("Completed") and
@@ -45,9 +46,9 @@ def available_models():
     own=os.environ.get("FLOODSENSE_SEGFORMER_CHECKPOINT")
     return [
         {"id":"b2","name":"SegFormer-B2 · GPU-trained FloodNet","ready":b2_ready(),"detail":"Native-resolution GPU experiment; available only after importing a completed, evaluated checkpoint."},
-        {"id":"b0","name":"SegFormer-B0 · FloodNet","ready":_checkpoint_ready(B0),"detail":"Transfer-learned FloodNet model; see measured held-out metrics."},
-        {"id":"compact","name":"Compact U-Net · FloodNet","ready":_checkpoint_ready(COMPACT),"detail":"Locally trained research baseline; see measured metrics."},
-        {"id":"segformer","name":"SegFormer · FloodNet","ready":bool((local and Path(local,"model.safetensors").is_file()) or (own and Path(own).is_file())),"detail":"Configured ten-class checkpoint; no automatic substitution."},
+        {"id":"b0","name":"SegFormer-B0 · FloodNet","ready":onnx_runtime.ready("b0") if onnx_runtime.enabled() else _checkpoint_ready(B0),"detail":"Transfer-learned FloodNet model; see measured held-out metrics."},
+        {"id":"compact","name":"Compact U-Net · FloodNet","ready":onnx_runtime.ready("compact") if onnx_runtime.enabled() else _checkpoint_ready(COMPACT),"detail":"Locally trained research baseline; see measured metrics."},
+        {"id":"segformer","name":"SegFormer · FloodNet","ready":not onnx_runtime.enabled() and bool((local and Path(local,"model.safetensors").is_file()) or (own and Path(own).is_file())),"detail":"Configured ten-class checkpoint; no automatic substitution."},
         {"id":"classical","name":"Classical CV · baseline","ready":True,"detail":"Color/texture heuristic; not a trained semantic model."}]
 
 def _get_model(kind):
@@ -88,6 +89,7 @@ def _get_model(kind):
     return info
 
 def predict_probabilities(image, kind, size=None, tta=False):
+    if onnx_runtime.enabled(): return onnx_runtime.predict(image,kind,size,tta)
     torch=_torch()
     model,native,mean,std=_get_model(kind)
     target=size or native
@@ -122,7 +124,8 @@ def starts(length,tile,stride):
 
 def segment(image,model,detail=False,tta=False):
     # Preserve aspect, cap memory and number of tiles. Output mask and counts use same grid.
-    image=image.copy(); image.thumbnail((1536 if detail else 768,1536 if detail else 768),Image.Resampling.LANCZOS)
+    limit=640 if onnx_runtime.enabled() else (1536 if detail else 768)
+    image=image.copy(); image.thumbnail((limit,limit),Image.Resampling.LANCZOS)
     if model=="classical":
         import importlib, sys
         benchmark_dir=str(ROOT.parent/"models_benchmark")
@@ -143,5 +146,7 @@ def segment(image,model,detail=False,tta=False):
                 weight=np.maximum(np.outer(np.hanning(crop.height),np.hanning(crop.width)),.05).astype(np.float32)
                 acc[:,y:y+crop.height,x:x+crop.width]+=p*weight
                 weights[y:y+crop.height,x:x+crop.width]+=weight
-        probs=.75*(acc/weights)+.25*predict_probabilities(image,model,tta=tta)
+        acc/=weights; acc*=.75
+        acc+=.25*predict_probabilities(image,model,tta=tta)
+        probs=acc
     return probs.argmax(0).astype(np.uint8),probs.max(0),{"width":image.width,"height":image.height,"mode":"overlap tiles + global context" if detail else "whole scene","tta":tta}

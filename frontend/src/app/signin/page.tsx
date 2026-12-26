@@ -9,6 +9,7 @@ import { api } from '../../lib/api';
 
 export default function SignInPage() {
   const router = useRouter();
+  const accountsEnabled = Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && !process.env.NEXT_PUBLIC_SUPABASE_URL.includes("your-project") && (process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY));
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -50,7 +51,7 @@ export default function SignInPage() {
         <div className="text-center space-y-1.5 flex flex-col items-center">
           <FloodSenseLogo size="md" href="/" />
           <h1 className="font-sans text-2xl font-bold tracking-tight text-slate-900 pt-1">
-            Sign In to FloodSense
+            {accountsEnabled ? "Sign In to FloodSense" : "Open FloodSense"}
           </h1>
           <p className="font-sans text-xs text-slate-500 leading-relaxed">
             Disaster Reconnaissance &amp; Inundation Assessment Platform
@@ -66,7 +67,7 @@ export default function SignInPage() {
         )}
 
         {/* Sign In Form */}
-        <form onSubmit={handleSubmit} className="space-y-4 font-mono text-xs">
+        {accountsEnabled && <form onSubmit={handleSubmit} className="space-y-4 font-mono text-xs">
           <div className="space-y-1.5">
             <label className="text-[11px] text-slate-600 font-medium">EMAIL ADDRESS</label>
             <input
@@ -133,14 +134,14 @@ export default function SignInPage() {
             <ArrowRight className="w-4 h-4" />
           </button>
 
-        </form>
+        </form>}
 
         <div className="space-y-3">
-          <div className="flex items-center gap-3 text-[10px] text-slate-400">
+          {accountsEnabled && <div className="flex items-center gap-3 text-[10px] text-slate-400">
             <span className="h-px flex-1 bg-slate-200" />
             <span>OR</span>
             <span className="h-px flex-1 bg-slate-200" />
-          </div>
+          </div>}
           <button
             type="button"
             onClick={handleContinueAsGuest}
@@ -151,17 +152,17 @@ export default function SignInPage() {
             <ArrowRight className="w-4 h-4" />
           </button>
           <p className="text-center text-[11px] leading-relaxed text-slate-500">
-            Demo conversations are temporary and are not saved to an account.
+            Demo conversations are temporary and are not saved to an account. {!accountsEnabled && "Account sign-in is not configured for this demo deployment."}
           </p>
         </div>
 
         {/* Footer Navigation */}
-        <div className="text-center pt-2 border-t border-slate-100 text-xs font-sans text-slate-600">
+        {accountsEnabled && <div className="text-center pt-2 border-t border-slate-100 text-xs font-sans text-slate-600">
           <span>Don&apos;t have an account? </span>
           <Link href="/signup" className="text-cyan-700 hover:underline font-medium">
             Create an Account
           </Link>
-        </div>
+        </div>}
       </div>
     </div>
   );
