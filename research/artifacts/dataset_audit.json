@@ -1,0 +1,70 @@
+{
+  "dataset": "FloodNet compact mirror",
+  "source": "https://huggingface.co/datasets/doantrongthai/floodnet",
+  "revision": "720ad46c990d6823018916f81b307504399b9cee",
+  "archive_sha256": "fb5b7b70b03b6358830fb6a707c840bd845b75ce1948ba031cd5eba4f912db4e",
+  "splits": {
+    "train": {
+      "pairs": 1445,
+      "pair_ids_match": true,
+      "class_pixels": [
+        1223964,
+        1109950,
+        2310767,
+        1953123,
+        3912126,
+        7767403,
+        12395114,
+        125961,
+        144726,
+        40081506
+      ],
+      "ignored_pixels": 0
+    },
+    "val": {
+      "pairs": 450,
+      "pair_ids_match": true,
+      "class_pixels": [
+        500510,
+        384376,
+        637415,
+        549203,
+        1300059,
+        2445883,
+        4123341,
+        37343,
+        41544,
+        12098726
+      ],
+      "ignored_pixels": 0
+    },
+    "test": {
+      "pairs": 448,
+      "pair_ids_match": true,
+      "class_pixels": [
+        469716,
+        360645,
+        755681,
+        485916,
+        1322689,
+        2358318,
+        3929455,
+        35304,
+        40860,
+        12261512
+      ],
+      "ignored_pixels": 0
+    }
+  },
+  "cross_split_exact_id_overlap": {
+    "train-val": 0,
+    "train-test": 0,
+    "val-test": 0
+  },
+  "cross_split_exact_image_hash_overlap": {
+    "train-val": 0,
+    "train-test": 0,
+    "val-test": 0
+  },
+  "limitations": "No exact duplicate checks detect related drone frames or event-level leakage; labels and preprocessing are publisher-provided."
+}

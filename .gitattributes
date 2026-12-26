@@ -1,0 +1,4 @@
+FloodNet/**/*.png filter=lfs diff=lfs merge=lfs -text
+FloodNet/**/*.jpg filter=lfs diff=lfs merge=lfs -text
+FloodNet/**/*.xlsx filter=lfs diff=lfs merge=lfs -text
+research/artifacts/segformer_b2.pt filter=lfs diff=lfs merge=lfs -text

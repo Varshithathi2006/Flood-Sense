@@ -1,0 +1,8 @@
+# Attribution and limits
+
+- FloodNet original dataset: Rahnemoonfar et al., "FloodNet: A High Resolution Aerial Imagery Dataset for Post Flood Scene Understanding", IEEE Access (2021). https://github.com/BinaLab/FloodNet-Supervised_v1.0 — CDLA Permissive 1.0. The original project's three bundled sample image/mask pairs are retained here for the offline studio.
+- Compact mirror: https://huggingface.co/datasets/doantrongthai/floodnet, revision 720ad46c990d6823018916f81b307504399b9cee. It is a third-party resize with publisher-supplied annotations and split metadata; the original preparation has not been independently verified. The archive is deliberately not redistributed. The dataset downloader verifies its exact SHA-256.
+- The new `segformer_b0.pt` is a fine-tuned derivative of NVIDIA's SegFormer B0 ADE20K checkpoint (https://huggingface.co/nvidia/segformer-b0-finetuned-ade-512-512, revision 489d5cd81a0b59fab9b7ea758d3548ebe99677da). It is supplied only for non-commercial research/evaluation under the included NVIDIA Source Code License for SegFormer. Retain that license and attribution if redistributing the checkpoint.
+- The external B4 model `rbh227/floodnet-segformer`, revision c1071c73c4e47189eda1d925e8491465dacf43cc, has no accompanying model card/license or documented preprocessing/training split. Its measurements are exploratory only; its weights are not bundled, nor promoted as the precision model.
+
+- The optional SegFormer-B2 GPU checkpoint is fine-tuned from NVIDIA's ADE20K B2 (https://huggingface.co/nvidia/segformer-b2-finetuned-ade-512-512, revision de01bae28967510f9ddd496c60a969357195400c). The same NVIDIA research-only license applies to the derivative.

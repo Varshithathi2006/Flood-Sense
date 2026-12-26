@@ -1,0 +1,35 @@
+{
+  "description": "Colab Transformers 5 CUDA float32 vs application Transformers 4 CPU float32, same exact image bytes, strict one-to-one key adaptation; no weights altered.",
+  "samples": [
+    {
+      "image_id": "10169",
+      "native_logit_grid": [
+        64,
+        48
+      ],
+      "argmax_agreement": 1.0,
+      "max_abs_logit_difference": 6.67572021484375e-06,
+      "mean_abs_logit_difference": 9.445009254704928e-07
+    },
+    {
+      "image_id": "10815",
+      "native_logit_grid": [
+        64,
+        48
+      ],
+      "argmax_agreement": 1.0,
+      "max_abs_logit_difference": 1.138448715209961e-05,
+      "mean_abs_logit_difference": 8.358835543731402e-07
+    },
+    {
+      "image_id": "6423",
+      "native_logit_grid": [
+        64,
+        48
+      ],
+      "argmax_agreement": 1.0,
+      "max_abs_logit_difference": 8.106231689453125e-06,
+      "mean_abs_logit_difference": 9.172059094453289e-07
+    }
+  ]
+}
