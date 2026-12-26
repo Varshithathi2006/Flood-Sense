@@ -124,6 +124,11 @@ export default function ChatPage({ params }: ChatPageProps) {
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [selectedFileName, setSelectedFileName] = useState<string | null>(null);
   const [isProcessing, setIsProcessing] = useState(false);
+  const [analysisStage, setAnalysisStage] = useState<'connecting' | 'analyzing'>('connecting');
+  const [retryRequest, setRetryRequest] = useState<{
+    text: string; file: File; preview: string | null; sample?: FloodNetSampleId;
+    message?: ChatMessage; followUp: boolean;
+  } | null>(null);
   const [isDragging, setIsDragging] = useState(false);
   const [validationError, setValidationError] = useState<string | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
@@ -295,16 +300,19 @@ export default function ChatPage({ params }: ChatPageProps) {
     sampleId?: string,
     imagePreview: string | null = selectedImage,
     existingUserMessage?: ChatMessage,
+    retryFollowUp?: boolean,
   ) => {
+    if (isProcessing) return;
     const textToSend = customText !== undefined ? customText : inputText;
     if (!textToSend.trim() && !imagePreview && !imageFile && !sampleId && !activeImageFile && !activeImageUrl) return;
     setValidationError(null);
+    setRetryRequest(null);
 
     // 1. Determine if this is a follow-up question on an already-analyzed image
     const hasPriorAssistantMessage = messages.some((m) => m.role === 'assistant');
     const isNewImageUpload = Boolean(imageFile);
     const isNewSampleSelection = Boolean(sampleId && sampleId !== activeSector);
-    const isFollowUpQuestion = hasPriorAssistantMessage && !isNewImageUpload && !isNewSampleSelection && !existingUserMessage;
+    const isFollowUpQuestion = retryFollowUp ?? (hasPriorAssistantMessage && !isNewImageUpload && !isNewSampleSelection && !existingUserMessage);
 
     // 2. Resolve the image to analyze
     let sourceImageFile = imageFile;
@@ -367,12 +375,15 @@ export default function ChatPage({ params }: ChatPageProps) {
     setSelectedFile(null);
     setSelectedFileName(null);
     setAttachedRegion(null);
+    setAnalysisStage('connecting');
     setIsProcessing(true);
+    let savedForRetry: ChatMessage | undefined = existingUserMessage;
 
     try {
       const savedUserMessage = existingUserMessage
         ? userMsg
         : await api.saveChatMessage(userMsg);
+      savedForRetry = savedUserMessage;
       const displayUserMessage = {
         ...savedUserMessage,
         image_file: analysisImage,
@@ -389,6 +400,7 @@ export default function ChatPage({ params }: ChatPageProps) {
         model: 'segformer',
         use_recommended: false,
         question: textToSend.trim() || undefined,
+        onProgress: setAnalysisStage,
       });
 
       const citations: CitationClause[] = (analysis.retrieved_protocols || []).map((item) => ({
@@ -428,6 +440,9 @@ export default function ChatPage({ params }: ChatPageProps) {
       const savedAssistantMessage = await api.saveChatMessage(assistantMsg);
       setMessages((prev) => [...prev, savedAssistantMessage]);
     } catch (error) {
+      setRetryRequest({ text: textToSend, file: analysisImage, preview: sourceImageUrl,
+        sample: !sourceImageFile ? sourceSampleId : undefined, message: savedForRetry,
+        followUp: isFollowUpQuestion });
       setValidationError(
         error instanceof Error ? error.message : 'Backend analysis failed.',
       );
@@ -782,7 +797,9 @@ export default function ChatPage({ params }: ChatPageProps) {
           <div className="max-w-6xl mx-auto space-y-3 pt-2">
             <div className="flex items-center space-x-2 font-mono text-xs text-cyan-700">
               <span className="w-2 h-2 rounded-full bg-cyan-600 animate-pulse" />
-              <span>Analyzing UAV imagery and computing inundation contours...</span>
+              <span role="status">{analysisStage === 'connecting'
+                ? 'Connecting to the AI server — the first request may take up to 150 seconds.'
+                : 'Analyzing UAV imagery and computing inundation contours...'}</span>
             </div>
             <div className="w-full h-36 bg-slate-50 border border-slate-200 rounded-xl animate-pulse" />
           </div>
@@ -841,12 +858,27 @@ export default function ChatPage({ params }: ChatPageProps) {
                 <AlertTriangle className="w-4 h-4 shrink-0" />
                 <span>{validationError}</span>
               </div>
-              <button
-                onClick={() => setValidationError(null)}
-                className="text-red-600 hover:text-red-800"
-              >
-                <X className="w-3.5 h-3.5" />
-              </button>
+              <div className="flex items-center gap-2 shrink-0">
+                {retryRequest && (
+                  <button
+                    type="button"
+                    disabled={isProcessing}
+                    onClick={() => void submitPrompt(retryRequest.text, retryRequest.sample ? null : retryRequest.file,
+                      retryRequest.sample, retryRequest.preview, retryRequest.message, retryRequest.followUp)}
+                    className="rounded border border-red-300 bg-white px-2.5 py-1.5 font-semibold hover:bg-red-100 disabled:opacity-50"
+                  >
+                    Retry analysis
+                  </button>
+                )}
+                <button
+                  type="button"
+                  aria-label="Dismiss error"
+                  onClick={() => { setValidationError(null); setRetryRequest(null); }}
+                  className="text-red-600 hover:text-red-800"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              </div>
             </div>
           )}
 

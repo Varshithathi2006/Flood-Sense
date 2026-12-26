@@ -14,6 +14,7 @@
  */
 
 import { getSupabaseClient } from '../supabase';
+import { BackendReadiness } from './backend-readiness';
 import type { ChatMessage, PublishedReport, RegionContext } from '../types';
 
 export const BACKEND_URL = (
@@ -140,6 +141,7 @@ export interface AnalyzeParams {
   model?: string;
   use_recommended?: boolean;
   question?: string;
+  onProgress?: (stage: 'connecting' | 'analyzing') => void;
 }
 
 export interface AnalyzeResponse {
@@ -240,14 +242,22 @@ interface MessageRow {
 
 const GUEST_MODE_KEY = 'floodsense_guest_mode';
 const API_TIMEOUT_MS = 45000;
+const INFERENCE_TIMEOUT_MS = 180_000;
 const guestThreads = new Map<string, ChatThread>();
 const guestMessages = new Map<string, ChatMessage[]>();
 
 export class ApiService {
   public baseUrl: string;
+  private readonly readiness: BackendReadiness;
 
   constructor(baseUrl: string) {
     this.baseUrl = baseUrl.replace(/\/+$/, '').replace(/\/api$/i, '');
+    this.readiness = new BackendReadiness(this.baseUrl);
+  }
+
+  // A one-time foreground warm-up; no background polling after the user leaves.
+  ensureBackendReady(): Promise<void> {
+    return this.readiness.ensureReady();
   }
 
   isGuestMode(): boolean {
@@ -361,27 +371,50 @@ export class ApiService {
     return Boolean(path && /^[0-9a-f-]{36}\/[0-9a-f-]{36}\//i.test(path));
   }
 
-  private async postMultipart<T>(endpoint: string, formData: FormData): Promise<T> {
+  private async postMultipart<T>(
+    endpoint: string,
+    formData: FormData,
+    onProgress?: (stage: 'connecting' | 'analyzing') => void,
+  ): Promise<T> {
+    onProgress?.('connecting');
+    await this.ensureBackendReady();
+    onProgress?.('analyzing');
     const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), API_TIMEOUT_MS);
+    const timeoutId = setTimeout(() => controller.abort(), INFERENCE_TIMEOUT_MS);
     try {
       const response = await fetch(`${this.baseUrl}${endpoint}`, {
         method: 'POST',
         body: formData,
         signal: controller.signal,
       });
-      const payload = await response.json().catch(() => null);
+      const payload = await response.json().catch(error => {
+        if (controller.signal.aborted) throw error;
+        return null;
+      });
       if (!response.ok) {
+        if (response.status >= 500) this.readiness.invalidate();
+        if (response.status === 429) {
+          throw new Error('The AI server is busy with another analysis. Please retry shortly.');
+        }
         const detail =
           payload && typeof payload === 'object' && 'error' in payload
             ? String(payload.error)
             : response.statusText;
         throw new Error(`Backend request failed (${response.status}): ${detail}`);
       }
+      if (!payload || typeof payload !== 'object') {
+        this.readiness.invalidate();
+        throw new Error('The AI server did not return an analysis. Please retry.');
+      }
       return payload as T;
     } catch (error) {
-      if (error instanceof DOMException && error.name === 'AbortError') {
-        throw new Error('Backend request timed out after 45 seconds.');
+      if (controller.signal.aborted) {
+        this.readiness.invalidate();
+        throw new Error('Analysis took longer than 180 seconds. Please retry.');
+      }
+      if (error instanceof TypeError) {
+        this.readiness.invalidate();
+        throw new Error('Connection to the AI server was interrupted. Please retry.');
       }
       throw error;
     } finally {
@@ -525,7 +558,7 @@ export class ApiService {
     }
     if (params.question) formData.append('question', params.question);
 
-    const result = await this.postMultipart<AnalyzeResponse>('/api/analyze', formData);
+    const result = await this.postMultipart<AnalyzeResponse>('/api/analyze', formData, params.onProgress);
     result.overlay_url = this.resolveBackendUrl(result.overlay_url);
     if (result.depth_url) {
       result.depth_url = this.resolveBackendUrl(result.depth_url);

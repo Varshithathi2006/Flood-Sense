@@ -46,6 +46,11 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   const [isGuest, setIsGuest] = useState(false);
 
   useEffect(() => {
+    // Start the free API while the operator chooses an image. Share the probe with analysis.
+    void api.ensureBackendReady().catch(() => { /* Analysis offers a retry if needed. */ });
+  }, []);
+
+  useEffect(() => {
     setIsGuest(api.isGuestMode());
     localStorage.removeItem('floodsense_theme');
     document.documentElement.classList.remove('dark');
