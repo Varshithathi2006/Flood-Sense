@@ -30,6 +30,7 @@ import base64
 import tempfile
 import io
 import re
+import threading
 
 # The inference stack is PyTorch-based; avoid importing optional TensorFlow plugins.
 os.environ.setdefault("USE_TF", "0")
@@ -37,7 +38,7 @@ os.environ.setdefault("USE_TF", "0")
 import numpy as np
 import cv2
 from PIL import Image
-from flask import Flask, request, jsonify, send_from_directory, send_file
+from flask import Flask, request, jsonify, send_from_directory, send_file, g
 from scipy import ndimage
 
 # ── Paths ──────────────────────────────────────────────────────────────────
@@ -67,6 +68,25 @@ segment_classical_multiclass = m1.segment_classical_multiclass
 # ── Flask App Setup ────────────────────────────────────────────────────────
 app = Flask(__name__, static_folder=DASHBOARD_DIR, static_url_path="")
 app.config["MAX_CONTENT_LENGTH"] = 25 * 1024 * 1024
+# A single ONNX inference may take several seconds on free compute. Allow
+# lightweight health requests on the second HTTP thread, but refuse a second
+# simultaneous heavy request so models cannot race or exhaust memory.
+_hosted_inference_lock = threading.Lock()
+
+@app.before_request
+def guard_hosted_inference():
+    if (os.environ.get("FLOODSENSE_ONNX") == "1" and request.method == "POST"
+            and request.path in {"/research/api/segment", "/api/segment", "/api/analyze", "/api/depth"}):
+        if not _hosted_inference_lock.acquire(blocking=False):
+            return jsonify(error="The free demo is processing another scene. Please retry shortly."), 429
+        g.hosted_inference_acquired = True
+
+@app.teardown_request
+def release_hosted_inference(_error):
+    if getattr(g, "hosted_inference_acquired", False):
+        g.hosted_inference_acquired = False
+        _hosted_inference_lock.release()
+
 OVERLAY_CACHE_DIR = os.path.join(tempfile.gettempdir(), "floodsense_overlays")
 os.makedirs(OVERLAY_CACHE_DIR, exist_ok=True)
 
