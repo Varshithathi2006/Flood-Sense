@@ -125,7 +125,7 @@ def generate_docx_report(report_data: dict, output_path: str) -> str:
         ("Building-Flooded components", f"{dmg.get('flooded_buildings_count', 0)}; not verified object count"),
         ("Building-Safe components", f"{dmg.get('non_flooded_buildings_count', 0)}; not verified object count"),
         ("Road-Flooded class pixels", f"{dmg.get('flooded_road_pct', 0.0)}% of predicted Road pixels"),
-        ("Vehicle/Vessel-class components", f"{dmg.get('submerged_vehicles_count', 0)}; not verified detections"),
+        ("Vehicle/Vessel-class components", f"{dmg.get('vehicle_component_count_estimate', dmg.get('submerged_vehicles_count', 0))}; not verified detections"),
         ("Terrain & Environment Impact", str(dmg.get("vegetation_and_terrain_impact", "")))
     ]
     
@@ -348,7 +348,7 @@ def generate_pdf_report(report_data: dict, output_path: str) -> str:
         [Paragraph("Building-Flooded components", style_table_cell), Paragraph(f"{dmg.get('flooded_buildings_count', 0)}; not verified object count", style_table_cell)],
         [Paragraph("Building-Safe components", style_table_cell), Paragraph(f"{dmg.get('non_flooded_buildings_count', 0)}; not verified object count", style_table_cell)],
         [Paragraph("Road-Flooded class pixels", style_table_cell), Paragraph(f"{dmg.get('flooded_road_pct', 0.0)}% of predicted Road pixels", style_table_cell)],
-        [Paragraph("Vehicle/Vessel-class components", style_table_cell), Paragraph(f"{dmg.get('submerged_vehicles_count', 0)}; not verified detections", style_table_cell)],
+        [Paragraph("Vehicle/Vessel-class components", style_table_cell), Paragraph(f"{dmg.get('vehicle_component_count_estimate', dmg.get('submerged_vehicles_count', 0))}; not verified detections", style_table_cell)],
         [Paragraph("Terrain & Environment Impact", style_table_cell), Paragraph(str(dmg.get("vegetation_and_terrain_impact", "")), style_table_cell)]
     ]
     dmg_table = Table(dmg_rows, colWidths=[3.2*inch, 4.0*inch])

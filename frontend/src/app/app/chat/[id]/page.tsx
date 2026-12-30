@@ -92,7 +92,7 @@ function mapDamageStats(metrics: DamageMetrics): DamageStats {
         pixel_count: pixelCount,
         area_m2: null,
         percentage: (pixelCount / totalPixels) * 100,
-        is_flooded: [1, 3, 5, 8].includes(id),
+        is_flooded: [1, 3, 5].includes(id),
       };
     }),
   };
@@ -829,7 +829,7 @@ export default function ChatPage({ params }: ChatPageProps) {
               onClick={() => submitPrompt('Are the roads flooded and passable for emergency vehicles?')}
               className="px-2.5 py-1 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 rounded-lg flex items-center space-x-1.5 transition-colors shrink-0"
             >
-              <span>Road passability</span>
+              <span>Road image assessment</span>
             </button>
             <button
               onClick={() => submitPrompt('What is the overall severity score and triage tier?')}
@@ -841,7 +841,7 @@ export default function ChatPage({ params }: ChatPageProps) {
               onClick={() => submitPrompt('Which structures are safe and non-flooded?')}
               className="px-2.5 py-1 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 rounded-lg flex items-center space-x-1.5 transition-colors shrink-0"
             >
-              <span>Safe structures</span>
+              <span>Non-flooded building class</span>
             </button>
             <button
               onClick={() => submitPrompt('What emergency response actions and protocols should be initiated?')}

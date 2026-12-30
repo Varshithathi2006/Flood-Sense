@@ -1,7 +1,7 @@
 "use strict";
 const $=id=>document.getElementById(id);
 let info, imageFile=null, sampleId=null, result=null, imageURL=null, view="overlay", busy=false, editing=false, editIds=null, undoStack=[], editW=0, editH=0;
-const samples=[["10169","Homes beside open ground"],["10815","Homes, roads and trees"],["6423","Road junction"]];
+const samples=[["7434","Flooded neighborhood (training example)"],["10169","Homes beside open ground"],["10815","Homes, roads and trees"],["6423","Road junction"]];
 function pct(n){return n==null?"—":Number(n).toFixed(1)+"%"}
 function metric(n){return n==null?"—":(n*100).toFixed(2)+"%"}
 function error(s){$("error").textContent=s||""}

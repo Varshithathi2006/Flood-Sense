@@ -5,6 +5,8 @@ Multimodal flood damage extraction, computer vision benchmarking, and RAG-LLM di
 
 ## Final-year project release
 
+**[Open FloodSense online](https://floodsense-research.vercel.app)** · [Image analysis](https://floodsense-research.vercel.app/studio) · [Submission guide and benchmark](SUBMISSION.md).
+
 This release extends the original [FloodSense project](https://github.com/siri-sanjana/FloodSense) (source revision `d2b1a13`, Siri Sanjana and contributors) with an independently runnable research studio, reproducible model training and held-out evaluation. The original Next.js frontend and Flask/RAG pipeline are preserved.
 
 **GPU-trained SegFormer-B2:** 67.96% mean IoU, 79.96% macro F1, 90.67% pixel accuracy and 68.89% boundary F1 on 448 held-out compact FloodNet images at 256×192. See [FINAL_RESULTS.md](FINAL_RESULTS.md) for the exact protocol, comparisons and limitations.
@@ -22,7 +24,7 @@ chmod +x run_research.sh
 
 Open http://localhost:5050/research. The Studio does not need an API key. If the B2 model is absent or an unhydrated LFS pointer, obtain the original GPU result archive from [the project Drive folder](https://drive.google.com/drive/folders/1U5cjtBHpM0KMdvtwK-lng9gbeObvefw_) (access required), and after installing the research dependencies run `python -m research.import_gpu /path/to/FloodSense-GPU-results.zip`. The [Colab notebook](https://colab.research.google.com/drive/1wLNYbAZm-H8EjcEvsnNc2vTpR7gew_1O) and embedded notebook support reproducing the training.
 
-The original frontend requires its existing Supabase settings and backend URL. GitHub Pages cannot run the Python API; the legacy Pages workflow is retained as a non-active example under `deployment/examples/`. The published source does not itself replace the existing Vercel deployment.
+The original frontend requires its existing Supabase settings and backend URL. GitHub Pages cannot run the Python API; the legacy Pages workflow is retained as a non-active example under `deployment/examples/`. The research frontend is hosted separately on Vercel with a Render ONNX CPU API. The original project deployment remains separate.
 
 ## Research Studio (local final-year demo)
 
@@ -41,6 +43,7 @@ content:
 
 | Dataset image ID | Caption |
 |------------------|---------|
+| `7434` | Inundated neighborhood (training example) |
 | `10169` | Homes beside open ground |
 | `10815` | Homes, roads, and dense trees |
 | `6423` | Road junction and residential blocks |

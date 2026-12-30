@@ -218,7 +218,7 @@ def get_segformer():
                 def segment_image(self, img_rgb):
                     probabilities = predict_probabilities(Image.fromarray(img_rgb), kind)
                     mask = probabilities.argmax(0).astype(np.uint8)
-                    return np.isin(mask, [1, 3, 5, 8]).astype(np.uint8), mask
+                    return np.isin(mask, [1, 3, 5]).astype(np.uint8), mask
             segformer_instance = ResearchSegFormer()
             return segformer_instance
         if ENABLE_FINETUNED_SEGFORMER:
@@ -390,7 +390,9 @@ VAL_IMG_DIR, VAL_MASK_DIR = get_sample_dirs()
 def add_cors_headers(response):
     response.headers["Access-Control-Allow-Origin"] = "*"
     response.headers["Access-Control-Allow-Headers"] = "Content-Type, Authorization"
-    response.headers["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS"
+    response.headers["Access-Control-Allow-Methods"] = "GET, POST, PATCH, OPTIONS"
+    if request.path.startswith("/api/pilot"):
+        response.headers["Cache-Control"] = "no-store"
     return response
 
 @app.errorhandler(500)
@@ -447,7 +449,7 @@ def extract_metrics_from_class_mask(class_mask: np.ndarray) -> dict:
     nfb_cnt, nfb_sizes, nfb_boxes = extract_component_bounding_boxes(
         nfb_mask,
         class_id=2,
-        class_name="Building (Safe)",
+        class_name="Building (Non-flooded class)",
         min_pixels=250,
         is_flooded=False,
         id_prefix="STR-S",
@@ -479,23 +481,19 @@ def extract_metrics_from_class_mask(class_mask: np.ndarray) -> dict:
         image_shape=(h, w),
     )
     
-    flood_px = fb_px + fr_px + water_px + pool_px
+    flood_px = fb_px + fr_px + water_px
     flood_pct = round(flood_px / total * 100, 3)
 
     severity_weights = {
         "building-flooded": 10.0,
         "road-flooded": 8.0,
         "water": 5.0,
-        "pool": 3.0,
-        "building-non-flooded": 1.0,
-        "road-non-flooded": 0.5,
-        "vehicle": 2.0,
     }
     severity_raw = sum(
         severity_weights.get(label, 0.0) * class_pct[label]
         for label, _ in COLOR_PALETTE.values()
     )
-    max_possible = sum(v * 100.0 for v in severity_weights.values())
+    max_possible = 2950.0  # retain previous proxy scale; not a calibrated severity measure
     raw_score = round((severity_raw / max_possible) * 100, 2) if max_possible > 0 else 0.0
     
     if raw_score >= 15.0:
@@ -512,10 +510,11 @@ def extract_metrics_from_class_mask(class_mask: np.ndarray) -> dict:
     all_detected_objects = all_building_boxes + veh_boxes
     
     return {
+        "analysis_grid": {"width": int(w), "height": int(h), "pixels": int(total)},
         "analysis_method": "Multi-Class Semantic Segmentation",
         "metric_basis": (
             "Predicted FloodNet class-mask pixels and connected components. "
-            "Flood/water-class coverage includes pools and standing water; it is not confirmed flood extent. "
+            "Flood/water-class coverage excludes pools; surface water may be permanent. It is not confirmed flood extent. "
             "No georeferencing, camera calibration, or field verification is used."
         ),
         "damage_summary": {
@@ -608,6 +607,7 @@ def api_status():
         "vector_store_error": vector_store_error,
         "gpu_available": False,
         "deployment_mode": retrieval_mode,
+        "report_engine": "Groq configured (fallback possible)" if os.environ.get("GROQ_API_KEY") else "deterministic (no configured LLM)",
     })
 
 @app.route("/api/models", methods=["GET"])
@@ -838,6 +838,14 @@ def _save_inference_png(prefix, image):
     return f"/api/overlay/{filename}"
 
 
+def _analysis_grid(image, model):
+    """Use a bounded aspect-preserving grid only for the trained research backend."""
+    if model in ("segformer", "", "auto") and research_b0_enabled() and not ENABLE_FINETUNED_SEGFORMER:
+        ratio = min(1, 512 / image.width, 512 / image.height)
+        return max(1, round(image.width * ratio)), max(1, round(image.height * ratio))
+    return 512, 512
+
+
 @app.route("/api/segment", methods=["POST"])
 def api_segment():
     """Run semantic segmentation without the RAG/LLM reporting pipeline."""
@@ -858,7 +866,7 @@ def api_segment():
 
     original_size = image.size
     image_rgb = np.asarray(
-        image.resize((512, 512), Image.Resampling.BILINEAR),
+        image.resize(_analysis_grid(image, requested_model), Image.Resampling.BILINEAR),
         dtype=np.uint8,
     )
     try:
@@ -882,13 +890,13 @@ def api_segment():
         }), 503
 
     class_mask = np.asarray(class_mask)
-    if class_mask.shape != (512, 512) or not np.isin(class_mask, range(10)).all():
+    if class_mask.shape != image_rgb.shape[:2] or not np.isin(class_mask, range(10)).all():
         return jsonify({
             "status": "error",
             "error": "Segmentation model returned an invalid 10-class mask.",
         }), 500
 
-    binary_mask = np.isin(class_mask, [1, 3, 5, 8]).astype(np.uint8)
+    binary_mask = np.isin(class_mask, [1, 3, 5]).astype(np.uint8)
     overlay_rgb = generate_color_overlay(
         image_rgb,
         class_mask,
@@ -938,7 +946,7 @@ def api_segment():
         "image_size": {"width": original_size[0], "height": original_size[1]},
         "mask_encoding": {
             "class_mask": "8-bit PNG; pixel values 0-9 map to FloodNet class IDs.",
-            "binary_mask": "8-bit PNG; 255 marks flooded/water classes.",
+            "binary_mask": "8-bit PNG; 255 marks classes 1, 3, 5 (pools excluded); not verified inundation.",
         },
         "class_mapping": {
             str(class_id): label
@@ -1081,6 +1089,9 @@ def api_analyze():
             is_recommended = (model_name == rec_model)
             print(f"[Model Selection] User specified model '{model_name}' (Recommended was '{rec_model}')")
         selected_model_name = model_name
+        if model_name == "segformer" and not is_mask_upload:
+            target_size = _analysis_grid(img_pil, model_name)
+            img_rgb = np.asarray(img_pil.resize(target_size, Image.Resampling.BILINEAR), dtype=np.uint8)
 
         # ── Step 2: Run Computer Vision Segmentation (with Auto-Fallback) ──
         inference_t0 = time.time()
@@ -1118,6 +1129,9 @@ def api_analyze():
             _, class_mask = segment_classical_multiclass(img_rgb)
             model_name = "classical"
             
+        class_mask = np.asarray(class_mask)
+        if class_mask.shape != img_rgb.shape[:2] or not np.isin(class_mask, range(10)).all():
+            return jsonify(status="error", error="Invalid 10-class mask."), 500
         inference_ms = round((time.time() - inference_t0) * 1000, 1)
 
         depth_t0 = time.time()
@@ -1267,6 +1281,7 @@ def api_analyze():
             ],
             "rag_status": "error" if rag_error else ("retrieved" if retrieved_protocols else "no_matches"),
             "rag_error": rag_error,
+            "synthesis_engine": report_data.get("synthesis_engine", "unknown"),
             "sitrep_report": report_data.get("incident_report", {}),
             "follow_up_answer": report_data.get("follow_up_answer"),
             "markdown_report": report_data.get("markdown_rendered", "")
@@ -1336,6 +1351,8 @@ def api_export_docx():
 
 from research.web import bp as research_blueprint
 app.register_blueprint(research_blueprint)
+from dashboard.incidents_api import pilot as pilot_blueprint
+app.register_blueprint(pilot_blueprint)
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 5050))

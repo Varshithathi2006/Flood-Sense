@@ -89,8 +89,8 @@ class ModelReportingTests(unittest.TestCase):
             np.array(pixels, dtype=np.uint8).reshape(4, 5)
         )
 
-        self.assertEqual(metrics["damage_summary"]["total_flood_area_px"], 17)
-        self.assertEqual(metrics["damage_summary"]["flood_coverage_pct"], 85.0)
+        self.assertEqual(metrics["damage_summary"]["total_flood_area_px"], 10)
+        self.assertEqual(metrics["damage_summary"]["flood_coverage_pct"], 50.0)
         self.assertEqual(metrics["class_pixel_counts"]["building-flooded"], 2)
         self.assertEqual(metrics["class_pixel_counts"]["road-flooded"], 3)
         self.assertEqual(metrics["class_pixel_counts"]["water"], 5)
@@ -333,7 +333,7 @@ class ModelReportingTests(unittest.TestCase):
             user_question="How many flood-class pixels are predicted?",
         )
 
-        self.assertIn("4 flood-class pixels", report["follow_up_answer"])
+        self.assertIn("3 flood-class pixels", report["follow_up_answer"])
         self.assertIn("## Follow-up question", report["markdown_rendered"])
 
 

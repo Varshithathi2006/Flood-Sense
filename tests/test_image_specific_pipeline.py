@@ -135,8 +135,8 @@ def test_llm_answers_grounded_and_question_specific():
     ans_b_roads = _generate_grounded_answer(q_roads, metrics_b, [])
 
     assert "42.0%" in ans_a_roads
-    assert "severe disruption" in ans_a_roads
-    assert "0.0% direct surface submersion" in ans_b_roads
+    assert "cannot establish whether a road is safe or passable" in ans_a_roads
+    assert "0.0% of the analyzed image" in ans_b_roads
     assert ans_a_roads != ans_b_roads
 
     # Test Question 3: Different questions on the SAME scene produce distinct, non-repetitive answers
@@ -157,4 +157,5 @@ def test_llm_answers_grounded_and_question_specific():
     # Test Question 5: Safe structures inquiry
     q_safe = "Are any buildings safe and intact?"
     ans_safe = _generate_grounded_answer(q_safe, metrics_a, [])
-    assert "2 intact / non-flooded structures" in ans_safe
+    assert "2 are in the non-flooded class" in ans_safe
+    assert "cannot establish structural integrity" in ans_safe

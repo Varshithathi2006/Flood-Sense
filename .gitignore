@@ -22,3 +22,7 @@ knowledge_base/chroma_db/
 
 # Hosted FP32 ONNX models are checksum-pinned release assets.
 research/artifacts/*.onnx
+# Local pilot case storage
+*.db
+*.db-wal
+*.db-shm

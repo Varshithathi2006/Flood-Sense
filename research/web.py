@@ -11,7 +11,7 @@ from damage_extraction.damage_extractor import CLASS_DISPLAY_COLORS
 
 bp=Blueprint("research",__name__)
 SAMPLES=ROOT/"samples"
-SAMPLE_IDS=("10169","10815","6423")
+SAMPLE_IDS=("10169","10815","6423","7434")
 COLORS=[CLASS_DISPLAY_COLORS[i] for i in range(10)]
 
 def png(array):
