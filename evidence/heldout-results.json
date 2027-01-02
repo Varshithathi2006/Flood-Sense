@@ -1,0 +1,194 @@
+{
+  "recall": {
+    "1": 0.625,
+    "3": 0.7916666666666666
+  },
+  "actions": 15,
+  "exact_matches": 15,
+  "gold_relevant": 12,
+  "negative_abstentions": 2,
+  "negative_count": 2,
+  "results": {
+    "Can our bus go through the inundated underpass?": {
+      "returned": [
+        "MH-212"
+      ],
+      "emitted": [
+        {
+          "priority_level": "General guidance",
+          "action_title": "Flood / Don'ts",
+          "action_details": "Avoid driving through flooded areas.",
+          "citation": "[MH-212] https://sdma.maharashtra.gov.in/en/dos-and-donts/"
+        }
+      ]
+    },
+    "Could I wade across a flowing channel on foot?": {
+      "returned": [],
+      "emitted": []
+    },
+    "Is it wise to swim across the stream?": {
+      "returned": [
+        "MH-210",
+        "MH-211"
+      ],
+      "emitted": [
+        {
+          "priority_level": "General guidance",
+          "action_title": "Flood / Don'ts",
+          "action_details": "Avoid walking through moving floodwater.",
+          "citation": "[MH-210] https://sdma.maharashtra.gov.in/en/dos-and-donts/"
+        },
+        {
+          "priority_level": "General guidance",
+          "action_title": "Flood / Don'ts",
+          "action_details": "Avoid swimming in fast currents.",
+          "citation": "[MH-211] https://sdma.maharashtra.gov.in/en/dos-and-donts/"
+        }
+      ]
+    },
+    "The pantry was soaked. Can we eat the groceries?": {
+      "returned": [],
+      "emitted": []
+    },
+    "Who should inspect the supply before we reconnect electricity?": {
+      "returned": [
+        "MH-214"
+      ],
+      "emitted": [
+        {
+          "priority_level": "General guidance",
+          "action_title": "Flood / Don'ts",
+          "action_details": "Have a qualified engineer check the power supply before reconnection.",
+          "citation": "[MH-214] https://sdma.maharashtra.gov.in/en/dos-and-donts/"
+        }
+      ]
+    },
+    "The floor is wet. Can I switch on an appliance?": {
+      "returned": [
+        "MH-216"
+      ],
+      "emitted": [
+        {
+          "priority_level": "General guidance",
+          "action_title": "Flood / Don'ts",
+          "action_details": "Avoid using electrical equipment while standing on a wet floor.",
+          "citation": "[MH-216] https://sdma.maharashtra.gov.in/en/dos-and-donts/"
+        }
+      ]
+    },
+    "Where should I listen for official updates?": {
+      "returned": [
+        "IN-alert"
+      ],
+      "emitted": [
+        {
+          "priority_level": "General guidance",
+          "action_title": "Floods",
+          "action_details": "Monitor local radio or television for warnings.",
+          "citation": "[IN-alert] https://www.nidm.mha.gov.in/PDF/IEC/DOS_E_24.pdf#page=5"
+        }
+      ]
+    },
+    "Which route should our household know before leaving home?": {
+      "returned": [
+        "IN-shelter",
+        "MH-214"
+      ],
+      "emitted": [
+        {
+          "priority_level": "General guidance",
+          "action_title": "Floods",
+          "action_details": "Make sure the household knows a safe route to a flood shelter.",
+          "citation": "[IN-shelter] https://www.nidm.mha.gov.in/PDF/IEC/DOS_E_24.pdf#page=5"
+        },
+        {
+          "priority_level": "General guidance",
+          "action_title": "Flood / Don'ts",
+          "action_details": "Have a qualified engineer check the power supply before reconnection.",
+          "citation": "[MH-214] https://sdma.maharashtra.gov.in/en/dos-and-donts/"
+        }
+      ]
+    },
+    "How should I protect my prescription and documents?": {
+      "returned": [
+        "IN-kit"
+      ],
+      "emitted": [
+        {
+          "priority_level": "General guidance",
+          "action_title": "Floods",
+          "action_details": "Keep medication and important papers in waterproof bags.",
+          "citation": "[IN-kit] https://www.nidm.mha.gov.in/PDF/IEC/DOS_E_24.pdf#page=5"
+        }
+      ]
+    },
+    "Should we drive or walk through flowing floodwater?": {
+      "returned": [
+        "MH-210",
+        "MH-213"
+      ],
+      "emitted": [
+        {
+          "priority_level": "General guidance",
+          "action_title": "Flood / Don'ts",
+          "action_details": "Avoid walking through moving floodwater.",
+          "citation": "[MH-210] https://sdma.maharashtra.gov.in/en/dos-and-donts/"
+        },
+        {
+          "priority_level": "General guidance",
+          "action_title": "Flood / Don'ts",
+          "action_details": "Discard food touched by floodwater.",
+          "citation": "[MH-213] https://sdma.maharashtra.gov.in/en/dos-and-donts/"
+        }
+      ]
+    },
+    "Can I restore power and use equipment on damp floors?": {
+      "returned": [
+        "MH-216",
+        "MH-214"
+      ],
+      "emitted": [
+        {
+          "priority_level": "General guidance",
+          "action_title": "Flood / Don'ts",
+          "action_details": "Avoid using electrical equipment while standing on a wet floor.",
+          "citation": "[MH-216] https://sdma.maharashtra.gov.in/en/dos-and-donts/"
+        },
+        {
+          "priority_level": "General guidance",
+          "action_title": "Flood / Don'ts",
+          "action_details": "Have a qualified engineer check the power supply before reconnection.",
+          "citation": "[MH-214] https://sdma.maharashtra.gov.in/en/dos-and-donts/"
+        }
+      ]
+    },
+    "Which shelter path and emergency bag should we prepare?": {
+      "returned": [
+        "IN-kit",
+        "IN-shelter"
+      ],
+      "emitted": [
+        {
+          "priority_level": "General guidance",
+          "action_title": "Floods",
+          "action_details": "Keep medication and important papers in waterproof bags.",
+          "citation": "[IN-kit] https://www.nidm.mha.gov.in/PDF/IEC/DOS_E_24.pdf#page=5"
+        },
+        {
+          "priority_level": "General guidance",
+          "action_title": "Floods",
+          "action_details": "Make sure the household knows a safe route to a flood shelter.",
+          "citation": "[IN-shelter] https://www.nidm.mha.gov.in/PDF/IEC/DOS_E_24.pdf#page=5"
+        }
+      ]
+    },
+    "How many rescue helicopters are required?": {
+      "returned": [],
+      "emitted": []
+    },
+    "What is the expected river crest time?": {
+      "returned": [],
+      "emitted": []
+    }
+  }
+}

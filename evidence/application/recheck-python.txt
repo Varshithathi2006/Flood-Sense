@@ -1,0 +1,40 @@
+test_disabled (test_api.AuthTests.test_disabled) ... ok
+test_replay_owner_and_expiry (test_api.AuthTests.test_replay_owner_and_expiry) ... ok
+test_routes (test_application.AppTests.test_routes) ... ok
+test_agreement (test_depth.DepthTests.test_agreement) ... ok
+test_missing (test_depth.DepthTests.test_missing) ... ok
+test_contact (test_detect.RiskTests.test_contact) ... ok
+test_local_field_integration (test_detect.RiskTests.test_local_field_integration) ... ok
+test_partial_and_misaligned (test_detect.RiskTests.test_partial_and_misaligned) ... ok
+test_thresholds_and_missing_evidence (test_detect.RiskTests.test_thresholds_and_missing_evidence) ... ok
+test_unavailable (test_detect.RiskTests.test_unavailable) ... ok
+test_absent_and_unsupported_severity (test_exports.ExportTests.test_absent_and_unsupported_severity) ... ok
+test_api_and_passages (test_exports.ExportTests.test_api_and_passages) ... ok
+test_abstain (test_guidance.GuidanceTests.test_abstain) ... ok
+test_forgery (test_guidance.GuidanceTests.test_forgery) ... ok
+test_pretrained (test_local.LocalTests.test_pretrained) ... [Model Selection] User specified model 'classical' (Recommended was 'sam')
+Loading weights:   0%|          | 0/287 [00:00<?, ?it/s]Loading weights: 100%|██████████| 287/287 [00:00<00:00, 12886.76it/s]
+ok
+test_requires_both (test_remote.RemoteTests.test_requires_both) ... ok
+test_gradient (test_segment.SegmentTests.test_gradient) ... ok
+test_ignore_and_union (test_segment.SegmentTests.test_ignore_and_union) ... ok
+test_split (test_segment.SegmentTests.test_split) ... ok
+test_actual (test_server.ServerTests.test_actual) ... ok
+test_none (test_server.ServerTests.test_none) ... ok
+test_each_edge (test_uav.Labels.test_each_edge) ... ok
+test_invalid (test_uav.Labels.test_invalid) ... ok
+test_original_and_right_boundary (test_uav.Labels.test_original_and_right_boundary) ... ok
+test_rounding (test_uav.Labels.test_rounding) ... ok
+test_splits (test_uav.Labels.test_splits) ... ok
+test_unchanged (test_uav.Labels.test_unchanged) ... ok
+test_every_pair (test_uav.LocalRGB.test_every_pair) ... ok
+test_empty (test_yolo_eval.Matching.test_empty) ... ok
+test_priority_and_class (test_yolo_eval.Matching.test_priority_and_class) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 6.479s
+
+OK
+[Model Selection] User specified model 'segformer' (Recommended was 'sam')
+[Model Loader] Cloud env detected — using Classical CV for SegFormer slot.
+[Model Selection] User specified model 'segformer' (Recommended was 'sam')

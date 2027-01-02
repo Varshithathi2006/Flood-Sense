@@ -1,0 +1,26 @@
+Starting Metro Bundler
+
+iOS Bundled 3029ms node_modules/expo/AppEntry.js (619 modules)
+
+› ios bundles (1):
+_expo/static/js/ios/AppEntry-6df12077d55a6621f39792fa75125e2b.js (998KB)
+
+› Files (1):
+metadata.json (144B)
+
+Exported: local build directory
+Expo Go · verified plain JavaScript · 997645 bytes
+/check 200
+SDK 58.0.0 exposdk:58.0.0
+/try 200
+/try.js 200
+/v1/login 403
+/ 200
+/phone.bundle?platform=ios&version=c47b35eb-08ea-41ee-9f72-f70bd4f355bf 200
+PASS actual manifest URL, JavaScript MIME, UTF-8 and Node syntax
+/api/status 404
+/check 403
+/v1/reports 401
+/v1/login 200
+/v1/reports 200
+PASS loopback only

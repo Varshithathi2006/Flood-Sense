@@ -1,0 +1,12 @@
+test_each_edge (test_uav.Labels.test_each_edge) ... ok
+test_invalid (test_uav.Labels.test_invalid) ... ok
+test_original_and_right_boundary (test_uav.Labels.test_original_and_right_boundary) ... ok
+test_rounding (test_uav.Labels.test_rounding) ... ok
+test_splits (test_uav.Labels.test_splits) ... ok
+test_unchanged (test_uav.Labels.test_unchanged) ... ok
+test_every_pair (test_uav.LocalRGB.test_every_pair) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.988s
+
+OK

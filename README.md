@@ -293,3 +293,25 @@ See [deployment/HOSTED.md](deployment/HOSTED.md) for Render + Vercel setup using
 the checksum-pinned, lossless FP32 ONNX model release and the guest workspace.
 The low-memory hosted tier does not run relative depth or SAM GPU inference;
 the full local PyTorch project still supports these separately.
+
+## FloodSense Field integration
+
+This integration adds the green SDK 58 iOS/Android client in [`mobile/`](./mobile/)
+and an owner-scoped field REST API in [`field/`](./field/). It keeps the existing
+research dashboard and its Render configuration intact. See the [standalone
+deployment status](./mobile/DEPLOYMENT.md) and [local build/test evidence](./evidence/deployment.md).
+
+| Completed in this branch | Evidence |
+|---|---|
+| Green cross-platform client with image chat, saved cases and durable upload queue | [Mobile app](./mobile/App.js) |
+| HTTPS API address validation and authenticated owner-scoped report endpoints | [Field API](./field/api.py) · [API tests](./tests/test_api.py) |
+| Field-only container definition and pinned runtime requirements | [Dockerfile.field](./Dockerfile.field) |
+
+| Future work | Blocker |
+|---|---|
+| Durable production report storage and private auth configuration | A user-selected PostgreSQL service and user-supplied secrets |
+| Android APK and physical iPhone installer | Expo API connectivity for Android EAS; Apple signing access for iPhone |
+| Live end-to-end phone verification | A reachable HTTPS field API with persistent storage |
+
+The mobile bundles were verified locally, but no native APK or IPA has been
+built and no field API has been deployed.

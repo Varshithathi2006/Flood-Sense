@@ -1,0 +1,21 @@
+/ 200
+/workspace.js 200
+/workspace.css 200
+/index.html 200
+/v1/reports 401
+/api/knowledge_base 200
+/api/samples 200
+/api/sample_image/10169.jpg 200
+/api/analyze 200
+sample 10169 skip no fallback {'confidence': 'unavailable', 'depth': 'relative_scene_proximity', 'median_water_proximity': 0.22479841008796467, 'method': 'Unvalidated heuristic. Relative scene proximity only. No water depth or operational advice.', 'references': [], 'severity': 'unavailable', 'water_fraction': 0.0691680908203125} boxes 0
+/api/analyze 200
+upload 10169 skip no fallback {'confidence': 'unavailable', 'depth': 'relative_scene_proximity', 'median_water_proximity': 0.22479841008796467, 'method': 'Unvalidated heuristic. Relative scene proximity only. No water depth or operational advice.', 'references': [], 'severity': 'unavailable', 'water_fraction': 0.0691680908203125} boxes 0
+/api/export_pdf 200
+pdf [MH-210] Maharashtra SDMA Flood / Don'ts text and URL OK
+pdf [IN-alert] NIDM India Floods text and URL OK
+pdf [MH-211] Maharashtra SDMA Flood / Don'ts text and URL OK
+/api/export_docx 200
+docx [MH-210] Maharashtra SDMA Flood / Don'ts text and URL OK
+docx [IN-alert] NIDM India Floods text and URL OK
+docx [MH-211] Maharashtra SDMA Flood / Don'ts text and URL OK
+PASS

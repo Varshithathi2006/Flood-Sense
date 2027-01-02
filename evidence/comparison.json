@@ -1,0 +1,836 @@
+{
+  "splits": {
+    "train": [
+      {
+        "FloodNet/FloodNet-Supervised_v1.0/train/train-org-img/6431.jpg": "0e617e3a94f481f78973790c14bc1acc7b79fc8874053511cbb4bf58b0be9f78",
+        "FloodNet/ColorMasks-FloodNetv1/ColorMasks-TrainSet/6431_lab.png": "97cea976ff59ebfb12841f1fb715d3dd0cbe4ee4b68cceb66a1d9a380672c73e"
+      },
+      {
+        "FloodNet/FloodNet-Supervised_v1.0/train/train-org-img/6492.jpg": "1e7901c2f55c0bb7f916aae8baf07b74dc03eea720c73fa28ff0fe7ace45ae15",
+        "FloodNet/ColorMasks-FloodNetv1/ColorMasks-TrainSet/6492_lab.png": "95a5b8fd7999756a3b6b96290291f7fe1ae9e9bb2c575be9a284b76ea54dac76"
+      },
+      {
+        "FloodNet/FloodNet-Supervised_v1.0/train/train-org-img/6900.jpg": "acd639fb31eb90c9a4a210b43fea5e5f42e3dd926ae8a9a96d028998d43df3b2",
+        "FloodNet/ColorMasks-FloodNetv1/ColorMasks-TrainSet/6900_lab.png": "a8ea8fee68f1fd77ed63c663905bc60b088c27533532a4f4b9c96051a8f6d1c2"
+      },
+      {
+        "FloodNet/FloodNet-Supervised_v1.0/train/train-org-img/6919.jpg": "8e9972f8e4246660c87da7db1c73d0d5474954852ce00fb435955fff666d7c0a",
+        "FloodNet/ColorMasks-FloodNetv1/ColorMasks-TrainSet/6919_lab.png": "11fbc275c6081685cc2513ef6ecaeac5a9d6a05a7100d24353e1f49ee8162fe8"
+      },
+      {
+        "FloodNet/FloodNet-Supervised_v1.0/train/train-org-img/7047.jpg": "e8a6beffd7536a3513a314b50f40fd697c4d22459c0b906c200e6f02bfbe07f7",
+        "FloodNet/ColorMasks-FloodNetv1/ColorMasks-TrainSet/7047_lab.png": "9dc53a0d355ea18b4ed0d60303d4c58cac4fa8404282dd8d1a8826d203a6fda4"
+      },
+      {
+        "FloodNet/FloodNet-Supervised_v1.0/train/train-org-img/7147.jpg": "a72da064b75047921f04bef93be5684e445b91013bd5642685ba33fee6256dca",
+        "FloodNet/ColorMasks-FloodNetv1/ColorMasks-TrainSet/7147_lab.png": "c2786fa95b3a1e0914297f2b953581077cf62a99b5f75fe12e042514abd14b31"
+      },
+      {
+        "FloodNet/FloodNet-Supervised_v1.0/train/train-org-img/7214.jpg": "b95625f12c8578ff07e4235ae6bf842bf80fa6d4c2a1224bc6880dfafc01d277",
+        "FloodNet/ColorMasks-FloodNetv1/ColorMasks-TrainSet/7214_lab.png": "e2869d0392ea387f7df93a8ba07f522582c5fd1b500479a3abb91719d033089d"
+      },
+      {
+        "FloodNet/FloodNet-Supervised_v1.0/train/train-org-img/7236.jpg": "fda770a96c66467e311c66d4ce9f566197aa16236f511e7bfa24c86eccb39b94",
+        "FloodNet/ColorMasks-FloodNetv1/ColorMasks-TrainSet/7236_lab.png": "68ed36c872d45ce29bc4a99d6ffc5ef321558068dcb0fb4e6c1f782dd7ca06a9"
+      },
+      {
+        "FloodNet/FloodNet-Supervised_v1.0/train/train-org-img/7646.jpg": "66d95265e7fdbacba151292b3dc8c6a532b31b7f07f4c5c6df8c6887dc316b59",
+        "FloodNet/ColorMasks-FloodNetv1/ColorMasks-TrainSet/7646_lab.png": "0c421a1ce8669d42c94cab3a4963b5ab5f6cd24e5ec6576b7c1c1b30acb65b7a"
+      },
+      {
+        "FloodNet/FloodNet-Supervised_v1.0/train/train-org-img/7650.jpg": "a3abe54955d52861a899c6e0e1b46d8c0fd49f54dd319e93abccbdd25fab87e9",
+        "FloodNet/ColorMasks-FloodNetv1/ColorMasks-TrainSet/7650_lab.png": "bcfb73012fffeff6f296b6490877c4b4eb694e8853662f5aa89e014f73d1cae8"
+      },
+      {
+        "FloodNet/FloodNet-Supervised_v1.0/train/train-org-img/8442.jpg": "bcffe524586bd72278ca424dfaf6a4d84577a053f8c8f89705ec72f6d7a71d15",
+        "FloodNet/ColorMasks-FloodNetv1/ColorMasks-TrainSet/8442_lab.png": "fc536956a5ba4d9d7f9fd55812e4a5c043f8518447d0224d586831fd7dd83262"
+      },
+      {
+        "FloodNet/FloodNet-Supervised_v1.0/train/train-org-img/8477.jpg": "4323f2b53694f724f980d4aed2631c398f9d7e3d5048a4e1d15231915ee2523c",
+        "FloodNet/ColorMasks-FloodNetv1/ColorMasks-TrainSet/8477_lab.png": "66c102662a531693f773a6b0e88558f674592f7690c57bea98aa158cf82a763b"
+      },
+      {
+        "FloodNet/FloodNet-Supervised_v1.0/train/train-org-img/8480.jpg": "def52c969019ba6efab487d31194434e77ed3bc78bcdbb88e7240bde8b5508e5",
+        "FloodNet/ColorMasks-FloodNetv1/ColorMasks-TrainSet/8480_lab.png": "b87608375a03e71078a9a09735140a459767a83e36e9dc6471c62fd5d5996901"
+      },
+      {
+        "FloodNet/FloodNet-Supervised_v1.0/train/train-org-img/8481.jpg": "97983d863b194d1df4b5c32c5c0504582ccd7c0a6a380bbcc1ebc85b5dba8367",
+        "FloodNet/ColorMasks-FloodNetv1/ColorMasks-TrainSet/8481_lab.png": "c6b4de3b73e2f69e4f6d1099195005ec73d683afd03283bee8eb738c59ce033a"
+      },
+      {
+        "FloodNet/FloodNet-Supervised_v1.0/train/train-org-img/8482.jpg": "6612ad16411772d90c499c7ded7db27051d66af1ad479c1c3dde8dcd220e45a7",
+        "FloodNet/ColorMasks-FloodNetv1/ColorMasks-TrainSet/8482_lab.png": "aae98de279a1f1ff902b4d6c58d1c431e30c1fd318aa2f1972e90be647dc5b8f"
+      },
+      {
+        "FloodNet/FloodNet-Supervised_v1.0/train/train-org-img/8483.jpg": "1a2c6103cce32348c6da4ed45d3fba6645f3aaaf940946c7b2445d6b96df300f",
+        "FloodNet/ColorMasks-FloodNetv1/ColorMasks-TrainSet/8483_lab.png": "5917f05d622f6da705e5e215cd61346c4ada1db73d70f0ad585632f99f25ef7f"
+      },
+      {
+        "FloodNet/FloodNet-Supervised_v1.0/train/train-org-img/8485.jpg": "7b9662a2d8f25c969155c0a23d125099896bf4b844ee6e04bc7867a426afee8f",
+        "FloodNet/ColorMasks-FloodNetv1/ColorMasks-TrainSet/8485_lab.png": "c0501c8002cb69a25a2c2799655dbc2446a148d4cb865bb1cb5083f20a5eb8e7"
+      },
+      {
+        "FloodNet/FloodNet-Supervised_v1.0/train/train-org-img/8491.jpg": "564093aedbe5f4b0cb7093367d1748664798496b0bd66151639e85bca93905a1",
+        "FloodNet/ColorMasks-FloodNetv1/ColorMasks-TrainSet/8491_lab.png": "63c727d0722d55e9ca3a3ec85f094a99c057e8752d179cff2c9ac3765dbcf484"
+      },
+      {
+        "FloodNet/FloodNet-Supervised_v1.0/train/train-org-img/8492.jpg": "6dcda6b5f5b8ce1b6c7ddb6c52bab48506d51f5912c95f64a3212d86764d6808",
+        "FloodNet/ColorMasks-FloodNetv1/ColorMasks-TrainSet/8492_lab.png": "4d831146fb1d0929da0da3ae8ce19ef5e4bb5eb355b14d9014fbcfbbf278ad9d"
+      },
+      {
+        "FloodNet/FloodNet-Supervised_v1.0/train/train-org-img/8493.jpg": "4b55b0cb3e47d53ae70704bbf107725150f9a00e5e43cbbba175177470a28dda",
+        "FloodNet/ColorMasks-FloodNetv1/ColorMasks-TrainSet/8493_lab.png": "2b910dcd2ec4eca80a2db0c73af8d7cef57547bf52bfb69af35a0d4660d3743b"
+      },
+      {
+        "FloodNet/FloodNet-Supervised_v1.0/train/train-org-img/8785.jpg": "882a84e8435d4bb83badb3ba82ed355db3471dcfb7be9e553bf7b863c6f80e79",
+        "FloodNet/ColorMasks-FloodNetv1/ColorMasks-TrainSet/8785_lab.png": "003189cd370750980ba6b715960f8101deee6b78dced5536d59b186b51004f90"
+      },
+      {
+        "FloodNet/FloodNet-Supervised_v1.0/train/train-org-img/8820.jpg": "4451bf41afe0f5e68f1c70feac75e8a4e00eb8e8fb9d0ec703d35e9565ecb660",
+        "FloodNet/ColorMasks-FloodNetv1/ColorMasks-TrainSet/8820_lab.png": "a32b67f78f8ce5721ff19bd2d7e1dd767e497ca43fe41c2db1bcc7ff1e05e60a"
+      },
+      {
+        "FloodNet/FloodNet-Supervised_v1.0/train/train-org-img/8960.jpg": "f789a6d1aeac1d00f23d0e2c5586bec82d80d311fcb7ff75c827a75638fce306",
+        "FloodNet/ColorMasks-FloodNetv1/ColorMasks-TrainSet/8960_lab.png": "96e5c2534a0367bc14d793fe6f5222fa8c4c8d37c3d80e8c32690da12960cf6b"
+      },
+      {
+        "FloodNet/FloodNet-Supervised_v1.0/train/train-org-img/9036.jpg": "56cd031e14e97dfb032f09bf0d22108d9cb8483c16cb500a4166852b8d3a8ca8",
+        "FloodNet/ColorMasks-FloodNetv1/ColorMasks-TrainSet/9036_lab.png": "6ae7b86128a1759dfc5fa2941a7d01051123a73076befd6686ecd83a427f0026"
+      },
+      {
+        "FloodNet/FloodNet-Supervised_v1.0/train/train-org-img/9039.jpg": "797eee1bee299a7887c5baa421adcf9d59556abb6532a401aa4e5e59e35dda63",
+        "FloodNet/ColorMasks-FloodNetv1/ColorMasks-TrainSet/9039_lab.png": "b1e4a45c330c257ba2b6409203dfe218a9eac35f0583939f1657012362c42032"
+      },
+      {
+        "FloodNet/FloodNet-Supervised_v1.0/train/train-org-img/9087.jpg": "de09ce156eae519716f4c8ed5def6baa6428f07b58565f1d8ee7869f6fd42c7a",
+        "FloodNet/ColorMasks-FloodNetv1/ColorMasks-TrainSet/9087_lab.png": "413a5f6f2d06150d401e850e3a75e6d5da2794fa81fe619d3bca9e2c2be8d596"
+      },
+      {
+        "FloodNet/FloodNet-Supervised_v1.0/train/train-org-img/9088.jpg": "8783402c85ad298d662f6295301eca78b47b02b6715172a552fd1bd83d755390",
+        "FloodNet/ColorMasks-FloodNetv1/ColorMasks-TrainSet/9088_lab.png": "26bc9065698a2e9315b6e566e1a5ced2dcd2953bf3e942f963c5fb3d1f2d79db"
+      },
+      {
+        "FloodNet/FloodNet-Supervised_v1.0/train/train-org-img/9099.jpg": "6de309609a138efedfce4bb53452e1dd121977deca8d3ae5ff5c9a0cc6b05345",
+        "FloodNet/ColorMasks-FloodNetv1/ColorMasks-TrainSet/9099_lab.png": "de2daffe813f1e04b00bdbd3dc68b93c1965d56ed309db501dc41104898ced66"
+      }
+    ],
+    "val": [
+      {
+        "FloodNet/FloodNet-Supervised_v1.0/val/val-org-img/10169.jpg": "4c9c1511c505a24ae2c760645ac80949bce443d7e4b32d33e825cf3daae28ec2",
+        "FloodNet/ColorMasks-FloodNetv1/ColorMasks-ValSet/10169_lab.png": "29c4e6ee31b9aa28f7001f08f1707c38383524ea17c5780ead7b13f0f52ec9e3"
+      },
+      {
+        "FloodNet/FloodNet-Supervised_v1.0/val/val-org-img/10173.jpg": "159f9d595bb9bfa7679ba7dea85ddf603ce5d107d1d8475fdc0245ef8661da35",
+        "FloodNet/ColorMasks-FloodNetv1/ColorMasks-ValSet/10173_lab.png": "f69dc3806ada077e177168a286d3d78d84ba9a0ce96b2f282825dfe2ebde922a"
+      },
+      {
+        "FloodNet/FloodNet-Supervised_v1.0/val/val-org-img/10177.jpg": "f795eaf2d1e8012710b0816df237f65542c301644988dadee70a33217d6274de",
+        "FloodNet/ColorMasks-FloodNetv1/ColorMasks-ValSet/10177_lab.png": "15742c653985242107ddcf1ed96295a2705c10055da487e9bd80e0c642b3aa85"
+      },
+      {
+        "FloodNet/FloodNet-Supervised_v1.0/val/val-org-img/10178.jpg": "399d254cfc0ffa29f8ff39647b598e894a7223c0275c77c03e5331115377aee3",
+        "FloodNet/ColorMasks-FloodNetv1/ColorMasks-ValSet/10178_lab.png": "a24cbe23f09bf194cf9b275f66dfaa08b843e9adb991c94f668483129b8fb697"
+      },
+      {
+        "FloodNet/FloodNet-Supervised_v1.0/val/val-org-img/10809.jpg": "3444f586a16d09c16beff3e6a4edd394643febaa6b2bb1c688c8755ce3060e50",
+        "FloodNet/ColorMasks-FloodNetv1/ColorMasks-ValSet/10809_lab.png": "797286fe2cc065245525b05baf881f9634b33a17b8820fe06e93d61af6e899f6"
+      },
+      {
+        "FloodNet/FloodNet-Supervised_v1.0/val/val-org-img/10815.jpg": "7e527d6d7400d09631198a095630ed7150a318fc19c6f1df63fa64914266f1b9",
+        "FloodNet/ColorMasks-FloodNetv1/ColorMasks-ValSet/10815_lab.png": "8098a58b0d95d1ae4ecb99732dbb4735859d8886de76a5ac400d7fd85ded6057"
+      },
+      {
+        "FloodNet/FloodNet-Supervised_v1.0/val/val-org-img/10816.jpg": "2d8cc70b61ed05d4b3f6e6a3b20edd2073b6a9ba7a8bdaea83ec689372e26625",
+        "FloodNet/ColorMasks-FloodNetv1/ColorMasks-ValSet/10816_lab.png": "ff4fd98f7f40a7ee65fbf7f66439edcf5ffb5d4d07db61e8c4d442532f32ba59"
+      },
+      {
+        "FloodNet/FloodNet-Supervised_v1.0/val/val-org-img/10822.jpg": "a47e98b4bf2fafb87790bf742512ea2a016ed63b737b2a166ad39b64df877227",
+        "FloodNet/ColorMasks-FloodNetv1/ColorMasks-ValSet/10822_lab.png": "fee6f0a68ad6812a3b4bbde3ebb68b4f4e015de41e0316bf7331089c064af686"
+      },
+      {
+        "FloodNet/FloodNet-Supervised_v1.0/val/val-org-img/10824.jpg": "9aa1504a57c3be9a1d3eb0a03567566735b52005c3dc4cdd79a6412938982bf8",
+        "FloodNet/ColorMasks-FloodNetv1/ColorMasks-ValSet/10824_lab.png": "0a9671e3140870fe3101e878d272a4dfb6311cce0716f880d08f6d5991064aa7"
+      },
+      {
+        "FloodNet/FloodNet-Supervised_v1.0/val/val-org-img/10833.jpg": "72d68ef919ed812c12ec751daa891fa790a72fcbb2d7eb0b3db67641e9ede45a",
+        "FloodNet/ColorMasks-FloodNetv1/ColorMasks-ValSet/10833_lab.png": "9ad48d9cf941652391500d5c8edc4ed874d25003a6f363304fde87ca8d95725e"
+      },
+      {
+        "FloodNet/FloodNet-Supervised_v1.0/val/val-org-img/10842.jpg": "7da531fcefb345f92626b4d44bed9706879b1c0e7015c770156f3012bdc19006",
+        "FloodNet/ColorMasks-FloodNetv1/ColorMasks-ValSet/10842_lab.png": "ee0ea736b694a958216d9d7f176e4d9310596034f1958326933a7c19c049ec75"
+      },
+      {
+        "FloodNet/FloodNet-Supervised_v1.0/val/val-org-img/11484.jpg": "d39e8bacd1296ee09f7641934a74e92219a190f6d7ddba469abc691b120f9687",
+        "FloodNet/ColorMasks-FloodNetv1/ColorMasks-ValSet/11484_lab.png": "7a023260abc132cf3b7be616b9f29145ae891b12935378c4012c7cc3b8dfec02"
+      }
+    ],
+    "test": [
+      {
+        "FloodNet/FloodNet-Supervised_v1.0/test/test-org-img/10163.jpg": "cb9716242d3f6601f312a72ffe7a788d094a7f74d542e45f83e2eec570ebb998",
+        "FloodNet/ColorMasks-FloodNetv1/ColorMasks-TestSet/10163_lab.png": "17d35ba42322da9fb626f4ac7319d0e8bdcf5b1d6959461bb3e0ee2f1a2c4dc5"
+      },
+      {
+        "FloodNet/FloodNet-Supervised_v1.0/test/test-org-img/10164.jpg": "e49457fefe956b77d8731e5758377c4bb36134beb7d3e4c8b1ed27de6f9270da",
+        "FloodNet/ColorMasks-FloodNetv1/ColorMasks-TestSet/10164_lab.png": "72a94a1f16653b39f156e0158d2273af80aeecc5bba0db11b26c9674ae4844cb"
+      },
+      {
+        "FloodNet/FloodNet-Supervised_v1.0/test/test-org-img/10167.jpg": "21a7c51159e0cf8d1d3773298bf70dee7fe0dd52b4a512e694f195dddebc7847",
+        "FloodNet/ColorMasks-FloodNetv1/ColorMasks-TestSet/10167_lab.png": "2d54f515e08f5a6295627909e6b11dae903223678b46a767ca2df304d5158515"
+      },
+      {
+        "FloodNet/FloodNet-Supervised_v1.0/test/test-org-img/10174.jpg": "a488698cb0bb8273d110dd00c5c64e0e2013b4499fcc6777a7a36ef90bd9fb13",
+        "FloodNet/ColorMasks-FloodNetv1/ColorMasks-TestSet/10174_lab.png": "88ad1efdc7402bc3bfdca78e319030c18b2c19310b54d16a2be337723f307f8c"
+      },
+      {
+        "FloodNet/FloodNet-Supervised_v1.0/test/test-org-img/10183.jpg": "cb932de10c0856ca257b681e43078b00b44f436deb5359a602b8fd98a6527644",
+        "FloodNet/ColorMasks-FloodNetv1/ColorMasks-TestSet/10183_lab.png": "351a2cbec6564f11bcb4ad7e8f5ceb0c6ad7d98223da573de228a3ebad18226c"
+      },
+      {
+        "FloodNet/FloodNet-Supervised_v1.0/test/test-org-img/10808.jpg": "fbfd4e61a202afe1e61ea1efab29f51951609528e052d357d9cf5f2fed050272",
+        "FloodNet/ColorMasks-FloodNetv1/ColorMasks-TestSet/10808_lab.png": "1a359df96425979ccb0a125f5c15c186ecd3e14078e93dc500de23d4da1f5744"
+      },
+      {
+        "FloodNet/FloodNet-Supervised_v1.0/test/test-org-img/10812.jpg": "8cf1aca475a28bf9b7c55859956a3b1486a80e89e409f650e7f3ecfc93267b1d",
+        "FloodNet/ColorMasks-FloodNetv1/ColorMasks-TestSet/10812_lab.png": "c216dac46248ab97efc3ec411b4629d7124b6411fd6895698eb09111b7034165"
+      },
+      {
+        "FloodNet/FloodNet-Supervised_v1.0/test/test-org-img/10813.jpg": "06352bc6bae96c138169bf5d55f4c97ac40bc5922365bf899b2f50b7b03a89b2",
+        "FloodNet/ColorMasks-FloodNetv1/ColorMasks-TestSet/10813_lab.png": "6dbb50652527cb4b48c5e930c791e9b81f5c14322d41993e1d4d1f62ef1816bd"
+      },
+      {
+        "FloodNet/FloodNet-Supervised_v1.0/test/test-org-img/10814.jpg": "8011a14ee3d94a70be88df5dcf2b0b3426f61b0a0569fc2d8ccf95ab7c74774f",
+        "FloodNet/ColorMasks-FloodNetv1/ColorMasks-TestSet/10814_lab.png": "2eb799667af0797d898dcf56f2588b529085df1cea6396dab835a7bb2f375ed3"
+      },
+      {
+        "FloodNet/FloodNet-Supervised_v1.0/test/test-org-img/10823.jpg": "e2ae09990c1919fc32c664b3b150e3e457336d3478656f3713862140edb3c68c",
+        "FloodNet/ColorMasks-FloodNetv1/ColorMasks-TestSet/10823_lab.png": "79c00d904be868cf3516cfdd1c80824295a0c2754d55d2b847896865340924c7"
+      },
+      {
+        "FloodNet/FloodNet-Supervised_v1.0/test/test-org-img/10829.jpg": "a663fb57944909819b72a8a156a80be96b6cccb735c6caf3c7643cf76e4109ed",
+        "FloodNet/ColorMasks-FloodNetv1/ColorMasks-TestSet/10829_lab.png": "2874d740799c199667069a677ccefde3bafa1dd73f805e1e2fd183fe0d3639a6"
+      },
+      {
+        "FloodNet/FloodNet-Supervised_v1.0/test/test-org-img/10838.jpg": "f045b680194f4f58db62f2778c02e855ebbb4cc36a4f71d10c33780db8479a96",
+        "FloodNet/ColorMasks-FloodNetv1/ColorMasks-TestSet/10838_lab.png": "9bd362ff1ac24086f27b50869b81a1645e0526b11806f5847655bbbad9e2a1c9"
+      },
+      {
+        "FloodNet/FloodNet-Supervised_v1.0/test/test-org-img/10839.jpg": "7501c1d53a09cb2c651ea1c0278af416583762673872b1e1c69d7cf4ff1486ab",
+        "FloodNet/ColorMasks-FloodNetv1/ColorMasks-TestSet/10839_lab.png": "12e517c9401e9db156683ec9949f1811e33c657e006cda8f7661867171f3de1c"
+      },
+      {
+        "FloodNet/FloodNet-Supervised_v1.0/test/test-org-img/10843.jpg": "95d377182d56dfb327d75b21a7e6712d4593ca81f7b18c9155e0da16c2fc6548",
+        "FloodNet/ColorMasks-FloodNetv1/ColorMasks-TestSet/10843_lab.png": "a922d7c109d65ab843fee6248459321068485f96a6e74df22f71e027f42eedaf"
+      },
+      {
+        "FloodNet/FloodNet-Supervised_v1.0/test/test-org-img/11483.jpg": "481e18ad6c91af5ccc57a0c23c0a657a34b1e4ac2309617608762929e34d67a8",
+        "FloodNet/ColorMasks-FloodNetv1/ColorMasks-TestSet/11483_lab.png": "3b8874a8a6a739fa522dd117fe18dcc26154b1d2df52c846e0dc5cb9806d4244"
+      },
+      {
+        "FloodNet/FloodNet-Supervised_v1.0/test/test-org-img/6336.jpg": "3acd168d57248147ba66f50435c553ae91ad7c745de57c5e4bf77f3f5be3ca66",
+        "FloodNet/ColorMasks-FloodNetv1/ColorMasks-TestSet/6336_lab.png": "ee860734888ada6055433321e290db6f321a4cfdc7e2dfa96730a152c1d910d0"
+      },
+      {
+        "FloodNet/FloodNet-Supervised_v1.0/test/test-org-img/6342.jpg": "cfbcfe677585d15c0807830d1c294fb6754d9384fdf51f449cb850b5331cef72",
+        "FloodNet/ColorMasks-FloodNetv1/ColorMasks-TestSet/6342_lab.png": "f713b421a896612916e416fa261f2ec208ebe559a4ef5e8b19fc7baec8184a99"
+      },
+      {
+        "FloodNet/FloodNet-Supervised_v1.0/test/test-org-img/6353.jpg": "708fcff0605b82f8e511a70ffa02bf7dcf781d29974bf632c88b4c60ee05be7c",
+        "FloodNet/ColorMasks-FloodNetv1/ColorMasks-TestSet/6353_lab.png": "c49a6afc81017fc31ae1f47606c0d91f5e951566168db6bb68c53e313ada3ce3"
+      },
+      {
+        "FloodNet/FloodNet-Supervised_v1.0/test/test-org-img/6362.jpg": "dd96374fbb3e0aae66ab93a69b4231af79d5a90cbaf5c768ac9b99d0a95010a6",
+        "FloodNet/ColorMasks-FloodNetv1/ColorMasks-TestSet/6362_lab.png": "4d1b5ee0fc72640cea36a081d344639891e4000f4cc3558433f0afd6326cac2e"
+      },
+      {
+        "FloodNet/FloodNet-Supervised_v1.0/test/test-org-img/6371.jpg": "f2f85d185560b8d237e36eef30ddde375cd23bd34b818d413a6f2fd2b1b1073c",
+        "FloodNet/ColorMasks-FloodNetv1/ColorMasks-TestSet/6371_lab.png": "c3d877a272f52414853cfa6db0dc90b1f590683255e1b4528e7b0c1d97955bd0"
+      },
+      {
+        "FloodNet/FloodNet-Supervised_v1.0/test/test-org-img/6377.jpg": "22557a9823e4f969cb8a91fb8d949ff9f358427ab77e7facd041db3b2f7ceea3",
+        "FloodNet/ColorMasks-FloodNetv1/ColorMasks-TestSet/6377_lab.png": "3bad1868c526b45d6a6df0f8fbf66b61d86176831b3b73019ea66a69c9593456"
+      },
+      {
+        "FloodNet/FloodNet-Supervised_v1.0/test/test-org-img/6383.jpg": "5e1cd73612af8fad559eb863665cd0ebef6b3a3da488e490152b24df0fec8f56",
+        "FloodNet/ColorMasks-FloodNetv1/ColorMasks-TestSet/6383_lab.png": "1f9e22739302ba92f372c50c80a5022036a9ab95f6d64ed9f1a3a154453d2119"
+      },
+      {
+        "FloodNet/FloodNet-Supervised_v1.0/test/test-org-img/6389.jpg": "aaf5c0d21b8d062bda831b25a2c5e79b825f4ff855d498067fecd4a4f63527c9",
+        "FloodNet/ColorMasks-FloodNetv1/ColorMasks-TestSet/6389_lab.png": "4cf78ea35e32d72e53e27d3ed9e5ae818d6f33bd1e708c07ba0d44233c1f3b99"
+      },
+      {
+        "FloodNet/FloodNet-Supervised_v1.0/test/test-org-img/6391.jpg": "dff1985583febe2534d4f824042ca38b83324ee6ad6c664d47134315d53aed45",
+        "FloodNet/ColorMasks-FloodNetv1/ColorMasks-TestSet/6391_lab.png": "4b4d4b826a1dc74f13e7d908c8d107be640bf008a1247e02a95b5fdcaaa5655c"
+      }
+    ]
+  },
+  "results": {
+    "baseline": {
+      "epoch": 9,
+      "validation_miou": 0.13465360798519152,
+      "test": {
+        "iou": {
+          "background": null,
+          "building-flooded": null,
+          "building-non-flooded": 0.22697708476912473,
+          "road-flooded": null,
+          "road-non-flooded": 0.08531211381378666,
+          "water": 0.0010598459690524978,
+          "tree": 0.007358331749436585,
+          "vehicle": 0.0,
+          "pool": 0.0,
+          "grass": 0.5406814930980406
+        },
+        "miou": 0.12305555277134872,
+        "accuracy": 0.46698404947916666,
+        "ignored": 0,
+        "confusion": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            21078,
+            0,
+            5289,
+            138,
+            10,
+            0,
+            0,
+            1364
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            17184,
+            0,
+            14152,
+            31556,
+            0,
+            0,
+            0,
+            1843
+          ],
+          [
+            0,
+            0,
+            21859,
+            0,
+            32105,
+            150,
+            0,
+            0,
+            0,
+            47721
+          ],
+          [
+            0,
+            0,
+            1343,
+            0,
+            1192,
+            27,
+            542,
+            0,
+            0,
+            70202
+          ],
+          [
+            0,
+            0,
+            578,
+            0,
+            190,
+            57,
+            0,
+            0,
+            0,
+            162
+          ],
+          [
+            0,
+            0,
+            1520,
+            0,
+            74,
+            1140,
+            0,
+            0,
+            0,
+            11
+          ],
+          [
+            0,
+            0,
+            22501,
+            0,
+            62300,
+            6777,
+            342,
+            0,
+            0,
+            250993
+          ]
+        ]
+      }
+    },
+    "skip": {
+      "epoch": 10,
+      "validation_miou": 0.1939489148301501,
+      "test": {
+        "iou": {
+          "background": null,
+          "building-flooded": null,
+          "building-non-flooded": 0.13114893896159271,
+          "road-flooded": null,
+          "road-non-flooded": 0.07131253188689884,
+          "water": 0.08403238079521806,
+          "tree": 0.48904716359145317,
+          "vehicle": 0.0,
+          "pool": 0.0,
+          "grass": 0.6041175533817352
+        },
+        "miou": 0.19709408123098543,
+        "accuracy": 0.527099609375,
+        "ignored": 0,
+        "confusion": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            19993,
+            0,
+            3290,
+            801,
+            927,
+            0,
+            0,
+            2868
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            47988,
+            0,
+            10623,
+            84,
+            329,
+            0,
+            0,
+            5711
+          ],
+          [
+            0,
+            0,
+            28138,
+            0,
+            45283,
+            9166,
+            5538,
+            0,
+            0,
+            13710
+          ],
+          [
+            0,
+            0,
+            1174,
+            0,
+            1253,
+            547,
+            52665,
+            0,
+            0,
+            17667
+          ],
+          [
+            0,
+            0,
+            596,
+            0,
+            124,
+            28,
+            77,
+            0,
+            0,
+            162
+          ],
+          [
+            0,
+            0,
+            2680,
+            0,
+            53,
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          [
+            0,
+            0,
+            43990,
+            0,
+            34226,
+            5782,
+            27512,
+            0,
+            0,
+            231403
+          ]
+        ]
+      }
+    },
+    "01_classical_thresholding": {
+      "test": {
+        "iou": {
+          "background": null,
+          "building-flooded": 0.0,
+          "building-non-flooded": 0.0,
+          "road-flooded": 0.0,
+          "road-non-flooded": 0.0,
+          "water": 0.34239165946695516,
+          "tree": 0.27455890243774134,
+          "vehicle": 0.0,
+          "pool": 0.0,
+          "grass": 0.37993628089875126
+        },
+        "miou": 0.11076520475593862,
+        "accuracy": 0.46051106770833333,
+        "ignored": 0,
+        "confusion": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            470,
+            0,
+            14643,
+            0,
+            12407,
+            90,
+            170,
+            0,
+            99
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            323,
+            0,
+            3760,
+            0,
+            38187,
+            20685,
+            185,
+            0,
+            1595
+          ],
+          [
+            0,
+            0,
+            0,
+            3078,
+            0,
+            94320,
+            3959,
+            115,
+            0,
+            363
+          ],
+          [
+            0,
+            0,
+            0,
+            17,
+            0,
+            7971,
+            52192,
+            0,
+            0,
+            13126
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            910,
+            56,
+            0,
+            0,
+            20
+          ],
+          [
+            0,
+            0,
+            0,
+            20,
+            0,
+            1763,
+            2,
+            0,
+            0,
+            960
+          ],
+          [
+            0,
+            1167,
+            0,
+            864,
+            0,
+            112401,
+            91996,
+            59,
+            0,
+            136426
+          ]
+        ]
+      }
+    },
+    "05_segformer": {
+      "test": {
+        "iou": {
+          "background": 0.0,
+          "building-flooded": 0.0,
+          "building-non-flooded": 0.1699209634926609,
+          "road-flooded": 0.0,
+          "road-non-flooded": 0.0,
+          "water": 0.03125716960180605,
+          "tree": 0.5984814133169738,
+          "vehicle": 0.012072434607645875,
+          "pool": 0.0,
+          "grass": 0.18016220520885143
+        },
+        "miou": 0.0991894186227938,
+        "accuracy": 0.23548828125,
+        "ignored": 0,
+        "confusion": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            15980,
+            0,
+            11287,
+            0,
+            86,
+            0,
+            522,
+            3,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            52410,
+            0,
+            9118,
+            27,
+            0,
+            608,
+            2041,
+            4,
+            460,
+            67
+          ],
+          [
+            84837,
+            120,
+            11085,
+            0,
+            0,
+            3406,
+            9,
+            0,
+            0,
+            2378
+          ],
+          [
+            2520,
+            0,
+            790,
+            0,
+            2,
+            217,
+            67313,
+            0,
+            0,
+            2464
+          ],
+          [
+            547,
+            0,
+            239,
+            0,
+            0,
+            72,
+            26,
+            12,
+            86,
+            5
+          ],
+          [
+            2703,
+            0,
+            30,
+            0,
+            0,
+            0,
+            9,
+            0,
+            0,
+            3
+          ],
+          [
+            220091,
+            0,
+            17284,
+            0,
+            1,
+            6235,
+            36560,
+            0,
+            76,
+            62666
+          ]
+        ]
+      }
+    }
+  }
+}

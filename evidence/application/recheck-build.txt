@@ -1,0 +1,16 @@
+Starting Metro Bundler
+| (node:54024) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+Android Bundled 773ms node_modules/expo/AppEntry.js (577 modules)
+iOS Bundled 1204ms node_modules/expo/AppEntry.js (592 modules)
+
+› android bundles (1):
+_expo/static/js/android/AppEntry-2ccfbd956fe9b6635eea6fc8398f6857.hbc (1.8 MB)
+
+› ios bundles (1):
+_expo/static/js/ios/AppEntry-c6d6837b589146caaef704df4e8de969.hbc (1.79 MB)
+
+› Files (1):
+metadata.json (250 B)
+
+Exported: ../.local/recheck-export

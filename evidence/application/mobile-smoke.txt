@@ -1,0 +1,7 @@
+/v1/login 200
+/v1/reports 200
+/v1/reports 200
+/v1/reports 200
+/v1/logout 204
+/v1/reports 401
+PASS - fixture coordinates, pilot, mask, detector, scene depth, abstention, cited report, retry, history and logout

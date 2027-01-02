@@ -1,0 +1,28 @@
+Offline test run. No native device or signed installers in this check.
+node --test tests/workspace.test.cjs mobile/*.test.cjs
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 56.970792
+RUN_PHONE=1 RUN_LOCAL_MODELS=1 RUN_KIOS=1 RUN_LOCAL_YOLO=1 HF_HUB_OFFLINE=1 ~/Flood-Sense/.venv/bin/python -B -m unittest discover -s tests -v
+Android Bundled 4040ms node_modules/expo/AppEntry.js (638 modules)
+Expo Go · verified plain JavaScript · 1042412 bytes
+iOS Bundled 3327ms node_modules/expo/AppEntry.js (640 modules)
+Ran 37 tests in 18.061s
+OK
+Expo Go · verified plain JavaScript · 1037700 bytes
+~/Flood-Sense/.venv/bin/python -B -m evidence.phone_http --platform android
+PASS actual manifest URL, JavaScript MIME, UTF-8 and Node syntax
+PASS loopback only android 8083
+~/Flood-Sense/.venv/bin/python -B -m evidence.phone_http --platform ios
+PASS actual manifest URL, JavaScript MIME, UTF-8 and Node syntax
+PASS loopback only ios 8081
+~/Flood-Sense/.venv/bin/python -B -m evidence.phone_cache
+PASS isolated test network 1
+PASS isolated test network 2
+PASS normal loopback export ios
+PASS normal loopback export android

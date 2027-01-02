@@ -1,0 +1,41 @@
+Starting Metro Bundler
+
+iOS Bundled 2859ms node_modules/expo/AppEntry.js (619 modules)
+
+› ios bundles (1):
+_expo/static/js/ios/AppEntry-0bb110151a0f02eec0d18a6ce796bd56.hbc (1.6MB)
+
+› Files (1):
+metadata.json (145B)
+
+Exported: local build directory
+PASS isolated test network 1
+Starting Metro Bundler
+
+iOS Bundled 2704ms node_modules/expo/AppEntry.js (619 modules)
+
+› ios bundles (1):
+_expo/static/js/ios/AppEntry-5b4b012752fca40a8473164ec11a0f5b.hbc (1.6MB)
+
+› Files (1):
+metadata.json (145B)
+
+Exported: local build directory
+PASS isolated test network 2
+Starting Metro Bundler
+
+iOS Bundled 1269ms node_modules/expo/AppEntry.js (619 modules)
+Android Bundled 2351ms node_modules/expo/AppEntry.js (617 modules)
+
+› ios bundles (1):
+_expo/static/js/ios/AppEntry-800a94c8e8afa9c3bbfe62c05e0df646.hbc (1.6MB)
+
+› android bundles (1):
+_expo/static/js/android/AppEntry-357dc23089ccf4e9801edc8db82d04dc.hbc (1.6MB)
+
+› Files (1):
+metadata.json (250B)
+
+Exported: local build directory
+PASS normal loopback export ios
+PASS normal loopback export android

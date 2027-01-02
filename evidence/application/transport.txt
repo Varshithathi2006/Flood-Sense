@@ -1,0 +1,61 @@
+RUN_PHONE=1 RUN_LOCAL_MODELS=1 RUN_KIOS=1 RUN_LOCAL_YOLO=1 HF_HUB_OFFLINE=1 ~/Flood-Sense/.venv/bin/python -B -m unittest discover -s tests -v
+test_disabled (test_api.AuthTests.test_disabled) ... ok
+test_replay_owner_and_expiry (test_api.AuthTests.test_replay_owner_and_expiry) ... ok
+test_routes (test_application.AppTests.test_routes) ... ok
+test_agreement (test_depth.DepthTests.test_agreement) ... ok
+test_missing (test_depth.DepthTests.test_missing) ... ok
+test_contact (test_detect.RiskTests.test_contact) ... ok
+test_local_field_integration (test_detect.RiskTests.test_local_field_integration) ... ok
+test_partial_and_misaligned (test_detect.RiskTests.test_partial_and_misaligned) ... ok
+test_thresholds_and_missing_evidence (test_detect.RiskTests.test_thresholds_and_missing_evidence) ... ok
+test_unavailable (test_detect.RiskTests.test_unavailable) ... ok
+test_absent_and_unsupported_severity (test_exports.ExportTests.test_absent_and_unsupported_severity) ... ok
+test_api_and_passages (test_exports.ExportTests.test_api_and_passages) ... ok
+test_abstain (test_guidance.GuidanceTests.test_abstain) ... ok
+test_forgery (test_guidance.GuidanceTests.test_forgery) ... ok
+test_pretrained (test_local.LocalTests.test_pretrained) ... [Model Selection] User specified model 'classical' (Recommended was 'sam')
+Loading weights:   0%|          | 0/287 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 287/287 [00:00<00:00, 29535.90it/s]
+ok
+test_bytecode_rejected (test_phone.PhoneTests.test_bytecode_rejected) ... ok
+test_expo_to_report (test_phone.PhoneTests.test_expo_to_report) ... Bytecode makes the app startup faster, disabling bytecode is highly discouraged and should only be used for debugging purposes.
+Starting Metro Bundler
+iOS Bundled 3135ms node_modules/expo/AppEntry.js (619 modules)
+› ios bundles (1):
+_expo/static/js/ios/AppEntry-30af1b5e0c4235e69e94e0fec0f351fd.js (998KB)
+› Files (1):
+metadata.json (144B)
+Exported: private temporary directory
+Expo Go · verified plain JavaScript · 997713 bytes
+Loading weights:   0%|          | 0/287 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 287/287 [00:00<00:00, 27408.76it/s]
+ok
+test_reject_other_clients (test_phone.PhoneTests.test_reject_other_clients) ... ok
+test_subnet_restrictions (test_phone.PhoneTests.test_subnet_restrictions) ... ok
+test_idle_connection_and_websocket_do_not_block_http (test_preview_transport.TransportTests.test_idle_connection_and_websocket_do_not_block_http) ... 127.0.0.1 - - [02/Jan/2027 10:33:49] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [02/Jan/2027 10:33:49] code 403, message Forbidden
+127.0.0.1 - - [02/Jan/2027 10:33:49] "GET /message HTTP/1.1" 403 -
+Packager WebSocket connected (101)
+127.0.0.1 - - [02/Jan/2027 10:33:49] "GET / HTTP/1.1" 200 -
+ok
+test_requires_both (test_remote.RemoteTests.test_requires_both) ... ok
+test_gradient (test_segment.SegmentTests.test_gradient) ... ok
+test_ignore_and_union (test_segment.SegmentTests.test_ignore_and_union) ... ok
+test_split (test_segment.SegmentTests.test_split) ... ok
+test_actual (test_server.ServerTests.test_actual) ... ok
+test_none (test_server.ServerTests.test_none) ... ok
+test_each_edge (test_uav.Labels.test_each_edge) ... ok
+test_invalid (test_uav.Labels.test_invalid) ... ok
+test_original_and_right_boundary (test_uav.Labels.test_original_and_right_boundary) ... ok
+test_rounding (test_uav.Labels.test_rounding) ... ok
+test_splits (test_uav.Labels.test_splits) ... ok
+test_unchanged (test_uav.Labels.test_unchanged) ... ok
+test_every_pair (test_uav.LocalRGB.test_every_pair) ... ok
+test_empty (test_yolo_eval.Matching.test_empty) ... ok
+test_priority_and_class (test_yolo_eval.Matching.test_priority_and_class) ... ok
+----------------------------------------------------------------------
+Ran 35 tests in 10.589s
+OK
+[Model Selection] User specified model 'segformer' (Recommended was 'sam')
+[Model Loader] Cloud env detected — using Classical CV for SegFormer slot.
+[Model Selection] User specified model 'segformer' (Recommended was 'sam')

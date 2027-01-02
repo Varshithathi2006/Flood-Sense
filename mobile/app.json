@@ -1,0 +1,37 @@
+{
+  "expo": {
+    "name": "FloodSense Field",
+    "slug": "floodsense-field",
+    "owner": "varshithathi006",
+    "version": "0.1.0",
+    "plugins": [
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Attach current coordinates to a selected flood photo."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Select a flood photo for your private report.",
+          "microphonePermission": false,
+          "cameraPermission": false
+        }
+      ]
+    ],
+    "android": {
+      "allowBackup": false,
+      "package": "com.varshithathi2006.floodsense.field",
+      "softwareKeyboardLayoutMode": "resize"
+    },
+    "ios": {
+      "bundleIdentifier": "com.varshithathi2006.floodsense.field"
+    },
+    "platforms": [
+      "ios",
+      "android"
+    ],
+    "userInterfaceStyle": "light"
+  }
+}

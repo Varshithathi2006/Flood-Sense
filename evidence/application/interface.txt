@@ -1,0 +1,155 @@
+Local interface verification
+The reference for visual styling was https://floodsense-research.vercel.app/. The deployed site was not changed.
+The overlay switch was exercised with a simulated DOM. Browser rendering, accessibility on device and the physical iPhone layout remain unverified.
+
+node --test tests/workspace.test.cjs mobile/queue.test.cjs mobile/preview.test.cjs
+RUN_PHONE=1 RUN_LOCAL_MODELS=1 RUN_KIOS=1 RUN_LOCAL_YOLO=1 HF_HUB_OFFLINE=1 ~/Flood-Sense/.venv/bin/python -B -m unittest discover -s tests -v
+~/Flood-Sense/.venv/bin/python -B -m evidence.phone_cache
+~/Flood-Sense/.venv/bin/python -B -m evidence.phone_http
+~/Flood-Sense/.venv/bin/python -B evidence/app_smoke.py
+
+node
+✔ HTTP preview limited to canonical private IPv4 and port 8081 (0.415417ms)
+✔ durability, owner separation, reconnect and replay (6.445667ms)
+✔ auth failures and server errors keep the original ID and location for retry (2.882916ms)
+✔ Review switches between original and overlay without losing opacity (2.799709ms)
+✔ Web and Expo share brand colors and the preview keeps the class palette (0.966708ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 58.31675
+
+tests
+test_disabled (test_api.AuthTests.test_disabled) ... ok
+test_replay_owner_and_expiry (test_api.AuthTests.test_replay_owner_and_expiry) ... ok
+test_routes (test_application.AppTests.test_routes) ... ok
+test_agreement (test_depth.DepthTests.test_agreement) ... ok
+test_missing (test_depth.DepthTests.test_missing) ... ok
+test_contact (test_detect.RiskTests.test_contact) ... ok
+test_local_field_integration (test_detect.RiskTests.test_local_field_integration) ... ok
+test_partial_and_misaligned (test_detect.RiskTests.test_partial_and_misaligned) ... ok
+test_thresholds_and_missing_evidence (test_detect.RiskTests.test_thresholds_and_missing_evidence) ... ok
+test_unavailable (test_detect.RiskTests.test_unavailable) ... ok
+test_absent_and_unsupported_severity (test_exports.ExportTests.test_absent_and_unsupported_severity) ... ok
+test_api_and_passages (test_exports.ExportTests.test_api_and_passages) ... ok
+test_abstain (test_guidance.GuidanceTests.test_abstain) ... ok
+test_forgery (test_guidance.GuidanceTests.test_forgery) ... ok
+test_pretrained (test_local.LocalTests.test_pretrained) ... [Model Selection] User specified model 'classical' (Recommended was 'sam')
+Loading weights:   0%|          | 0/287 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 287/287 [00:00<00:00, 13955.08it/s]
+ok
+test_expo_to_report (test_phone.PhoneTests.test_expo_to_report) ... Starting Metro Bundler
+iOS Bundled 2626ms node_modules/expo/AppEntry.js (619 modules)
+› ios bundles (1):
+_expo/static/js/ios/AppEntry-a843f033b3034511524cd0125c432141.hbc (1.6MB)
+› Files (1):
+metadata.json (145B)
+Exported: local build directory
+Loading weights:   0%|          | 0/287 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 287/287 [00:00<00:00, 29614.38it/s]
+ok
+test_reject_other_clients (test_phone.PhoneTests.test_reject_other_clients) ... ok
+test_subnet_restrictions (test_phone.PhoneTests.test_subnet_restrictions) ... ok
+test_requires_both (test_remote.RemoteTests.test_requires_both) ... ok
+test_gradient (test_segment.SegmentTests.test_gradient) ... ~/Flood-Sense/.venv/lib/python3.14/site-packages/torch/nn/modules/module.py:507: ResourceWarning: unclosed file <_io.FileIO name=6 mode='rb+' closefd=True>
+  super().__setattr__("_buffers", {})
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_ignore_and_union (test_segment.SegmentTests.test_ignore_and_union) ... ok
+test_split (test_segment.SegmentTests.test_split) ... ok
+test_actual (test_server.ServerTests.test_actual) ... ok
+test_none (test_server.ServerTests.test_none) ... ok
+test_each_edge (test_uav.Labels.test_each_edge) ... ok
+test_invalid (test_uav.Labels.test_invalid) ... ok
+test_original_and_right_boundary (test_uav.Labels.test_original_and_right_boundary) ... ok
+test_rounding (test_uav.Labels.test_rounding) ... ok
+test_splits (test_uav.Labels.test_splits) ... ok
+test_unchanged (test_uav.Labels.test_unchanged) ... ok
+test_every_pair (test_uav.LocalRGB.test_every_pair) ... ok
+test_empty (test_yolo_eval.Matching.test_empty) ... ok
+test_priority_and_class (test_yolo_eval.Matching.test_priority_and_class) ... ok
+----------------------------------------------------------------------
+Ran 33 tests in 10.476s
+OK
+[Model Selection] User specified model 'segformer' (Recommended was 'sam')
+[Model Loader] Cloud env detected — using Classical CV for SegFormer slot.
+[Model Selection] User specified model 'segformer' (Recommended was 'sam')
+
+bundles
+Starting Metro Bundler
+iOS Bundled 2622ms node_modules/expo/AppEntry.js (619 modules)
+› ios bundles (1):
+_expo/static/js/ios/AppEntry-a843f033b3034511524cd0125c432141.hbc (1.6MB)
+› Files (1):
+metadata.json (145B)
+Exported: local build directory
+PASS isolated test network 1
+Starting Metro Bundler
+iOS Bundled 2521ms node_modules/expo/AppEntry.js (619 modules)
+› ios bundles (1):
+_expo/static/js/ios/AppEntry-113bbe8b3afe6da17ea33da6a322a7d2.hbc (1.6MB)
+› Files (1):
+metadata.json (145B)
+Exported: local build directory
+PASS isolated test network 2
+Starting Metro Bundler
+iOS Bundled 1149ms node_modules/expo/AppEntry.js (619 modules)
+Android Bundled 2108ms node_modules/expo/AppEntry.js (617 modules)
+› ios bundles (1):
+_expo/static/js/ios/AppEntry-15bd85770af474b92eaba136f4e82359.hbc (1.6MB)
+› android bundles (1):
+_expo/static/js/android/AppEntry-b648ca86965f6e3e654bb96f95f458d1.hbc (1.6MB)
+› Files (1):
+metadata.json (250B)
+Exported: local build directory
+PASS normal loopback export ios
+PASS normal loopback export android
+
+http
+Starting Metro Bundler
+iOS Bundled 2596ms node_modules/expo/AppEntry.js (619 modules)
+› ios bundles (1):
+_expo/static/js/ios/AppEntry-a843f033b3034511524cd0125c432141.hbc (1.6MB)
+› Files (1):
+metadata.json (145B)
+Exported: local build directory
+/check 200
+SDK 58.0.0 exposdk:58.0.0
+/try 200
+/try.js 200
+/v1/login 403
+/ 200
+/phone.bundle?platform=ios 200
+/api/status 404
+/check 403
+/v1/reports 401
+/v1/login 200
+/v1/reports 200
+PASS loopback only
+
+web
+/ 200
+/workspace.js 200
+/workspace.css 200
+/index.html 200
+/v1/reports 401
+/api/knowledge_base 200
+/api/samples 200
+/api/sample_image/10169.jpg 200
+/api/analyze 200
+sample 10169 skip no fallback {'confidence': 'unavailable', 'depth': 'relative_scene_proximity', 'median_water_proximity': 0.22479841008796467, 'method': 'Unvalidated heuristic. Relative scene proximity only. No water depth or operational advice.', 'references': [], 'severity': 'unavailable', 'water_fraction': 0.0691680908203125} boxes 0
+/api/analyze 200
+upload 10169 skip no fallback {'confidence': 'unavailable', 'depth': 'relative_scene_proximity', 'median_water_proximity': 0.22479841008796467, 'method': 'Unvalidated heuristic. Relative scene proximity only. No water depth or operational advice.', 'references': [], 'severity': 'unavailable', 'water_fraction': 0.0691680908203125} boxes 0
+/api/export_pdf 200
+pdf [MH-210] Maharashtra SDMA Flood / Don'ts text and URL OK
+pdf [IN-alert] NIDM India Floods text and URL OK
+pdf [MH-211] Maharashtra SDMA Flood / Don'ts text and URL OK
+/api/export_docx 200
+docx [MH-210] Maharashtra SDMA Flood / Don'ts text and URL OK
+docx [IN-alert] NIDM India Floods text and URL OK
+docx [MH-211] Maharashtra SDMA Flood / Don'ts text and URL OK
+PASS

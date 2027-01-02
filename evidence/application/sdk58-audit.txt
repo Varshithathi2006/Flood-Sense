@@ -1,0 +1,5 @@
+Lock SHA-256 763250803aeb6f033222cb4c8ea3a170866237198a15d4fd7f261695a2a800f5
+7 direct, 490 locked paths
+Counter({'verified': 469, 'optional absent': 21})
+Counter({'lock and installed manifest': 469, 'lock only': 21})
+Counter({'MIT': 418, 'ISC': 27, 'BSD-3-Clause': 4, 'Apache-2.0': 4, 'BlueOak-1.0.0': 3, '(MIT OR CC0-1.0)': 2, 'Unlicense': 2, 'MPL-2.0': 2, 'BSD-2-Clause': 2, 'Python-2.0': 1, 'CC-BY-4.0': 1, '(MIT OR Apache-2.0)': 1, '0BSD': 1, '(BSD-3-Clause OR GPL-2.0)': 1})

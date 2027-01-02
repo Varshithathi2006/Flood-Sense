@@ -1,0 +1,5 @@
+Validation peak 20 0.38474
+Original labels Counter({'Car': 3206, 'Human': 903})
+pretrained [0, 2] macro P/R/mAP50/mAP50-95 0.4939056356487549 0.2878275713657048 0.3847157527353324 0.21905538225332555
+selected [0, 1] macro P/R/mAP50/mAP50-95 0.46159554730983304 0.6318095431530996 0.5275930951412361 0.29010652354578437
+Both predictors {'imgsz': 640, 'device': 'cpu', 'rect': False, 'iou': 0.7, 'conf': 0.001, 'max_det': 300, 'agnostic_nms': False, 'augment': False, 'quantize': None, 'batch': 1}

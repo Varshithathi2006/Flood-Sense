@@ -1,0 +1,14 @@
+Starting Metro Bundler
+iOS Bundled 783ms node_modules/expo/AppEntry.js (466 modules)
+Android Bundled 1225ms node_modules/expo/AppEntry.js (590 modules)
+
+› ios bundles (1):
+_expo/static/js/ios/AppEntry-d0cdf1960476313d28c9474e84305dd5.hbc (1.79 MB)
+
+› android bundles (1):
+_expo/static/js/android/AppEntry-f4a02cc06f3f31bee9a14516cbc8f69b.hbc (1.8 MB)
+
+› Files (1):
+metadata.json (250 B)
+
+Exported: ../.local/recheck-export

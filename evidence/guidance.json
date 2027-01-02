@@ -1,0 +1,43 @@
+{
+  "recall": {
+    "1": 0.8333333333333334,
+    "3": 1.0
+  },
+  "actions": 15,
+  "exact_support": 1.0,
+  "retrieved": {
+    "pedestrian crossing a current": [
+      "MH-210",
+      "MH-212",
+      "MH-211"
+    ],
+    "vehicle on a road": [
+      "MH-212"
+    ],
+    "swimming in fast water": [
+      "MH-211"
+    ],
+    "electrical power and wet floors": [
+      "MH-216",
+      "MH-214"
+    ],
+    "food contamination": [
+      "MH-213"
+    ],
+    "radio warning": [
+      "IN-alert"
+    ],
+    "family evacuation supplies": [
+      "IN-shelter",
+      "IN-kit"
+    ],
+    "car and person": [
+      "MH-212",
+      "MH-210",
+      "MH-211"
+    ],
+    "papers and medicines": [
+      "IN-kit"
+    ]
+  }
+}

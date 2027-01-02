@@ -1,0 +1,7 @@
+{
+  "criterion": "Ultralytics validation mAP50-95",
+  "sha256": "405124933d29f996b2e78447048863c1fe1cf80b8d8955cc8b0bb0016833b52c",
+  "data_manifest": "0a7db8654c84747e5b751b10d9c12f9cee6c08b8fd0c172a2dc51e6cd6124e99",
+  "device": "mps",
+  "best_fitness": 0.38474
+}

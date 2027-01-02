@@ -1,0 +1,14 @@
+node_modules/
+.expo/
+*.log
+.env
+.env.*
+*.sqlite
+*.sqlite-*
+*.pem
+*.p8
+*.p12
+*.mobileprovision
+*.jks
+*.keystore
+.DS_Store

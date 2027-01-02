@@ -1,0 +1,61 @@
+[
+  {
+    "source": "Maharashtra SDMA",
+    "url": "https://sdma.maharashtra.gov.in/en/dos-and-donts/",
+    "section": "Flood / Don'ts",
+    "clauses": [
+      [
+        "MH-210",
+        "person pedestrian walking current moving stream",
+        "Avoid walking through moving floodwater."
+      ],
+      [
+        "MH-211",
+        "swim swimming person current",
+        "Avoid swimming in fast currents."
+      ],
+      [
+        "MH-212",
+        "car vehicle bus truck road crossing driving",
+        "Avoid driving through flooded areas."
+      ],
+      [
+        "MH-213",
+        "contamination food kitchen meal",
+        "Discard food touched by floodwater."
+      ],
+      [
+        "MH-214",
+        "building power grid supply electrical reconnect",
+        "Have a qualified engineer check the power supply before reconnection."
+      ],
+      [
+        "MH-216",
+        "building equipment electric appliance wet floors",
+        "Avoid using electrical equipment while standing on a wet floor."
+      ]
+    ]
+  },
+  {
+    "source": "NIDM India",
+    "url": "https://www.nidm.mha.gov.in/PDF/IEC/DOS_E_24.pdf#page=5",
+    "section": "Floods",
+    "clauses": [
+      [
+        "IN-alert",
+        "warning radio television alert updates",
+        "Monitor local radio or television for warnings."
+      ],
+      [
+        "IN-shelter",
+        "family shelter evacuation route",
+        "Make sure the household knows a safe route to a flood shelter."
+      ],
+      [
+        "IN-kit",
+        "emergency medicines documents supplies bag",
+        "Keep medication and important papers in waterproof bags."
+      ]
+    ]
+  }
+]

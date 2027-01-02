@@ -1,0 +1,43 @@
+{
+  "Can our bus go through the inundated underpass?": [
+    "MH-212"
+  ],
+  "Could I wade across a flowing channel on foot?": [
+    "MH-210"
+  ],
+  "Is it wise to swim across the stream?": [
+    "MH-211"
+  ],
+  "The pantry was soaked. Can we eat the groceries?": [
+    "MH-213"
+  ],
+  "Who should inspect the supply before we reconnect electricity?": [
+    "MH-214"
+  ],
+  "The floor is wet. Can I switch on an appliance?": [
+    "MH-216"
+  ],
+  "Where should I listen for official updates?": [
+    "IN-alert"
+  ],
+  "Which route should our household know before leaving home?": [
+    "IN-shelter"
+  ],
+  "How should I protect my prescription and documents?": [
+    "IN-kit"
+  ],
+  "Should we drive or walk through flowing floodwater?": [
+    "MH-210",
+    "MH-212"
+  ],
+  "Can I restore power and use equipment on damp floors?": [
+    "MH-214",
+    "MH-216"
+  ],
+  "Which shelter path and emergency bag should we prepare?": [
+    "IN-shelter",
+    "IN-kit"
+  ],
+  "How many rescue helicopters are required?": [],
+  "What is the expected river crest time?": []
+}

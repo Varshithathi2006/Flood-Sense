@@ -1,0 +1,29 @@
+No broken requirements found.
+{'train': {'images': 76, 'person': 1329, 'car': 5679, 'adjusted': 119}, 'val': {'images': 30, 'person': 450, 'car': 1305, 'adjusted': 47}, 'test': {'images': 61, 'person': 903, 'car': 3206, 'adjusted': 78}}
+.local/baseline.pt: OK
+.local/skip.pt: OK
+.local/yolo11n.pt: OK
+.local/ade/config.json: OK
+.local/ade/model.safetensors: OK
+.local/ade/preprocessor_config.json: OK
+.local/depth/config.json: OK
+.local/depth/model.safetensors: OK
+.local/depth/preprocessor_config.json: OK
+.local/yolo11n.pt: OK
+.local/rgb-experiment/weights/best.pt: OK
+.local/exports/_expo/static/js/android/AppEntry-f4a02cc06f3f31bee9a14516cbc8f69b.hbc: OK
+.local/exports/_expo/static/js/ios/AppEntry-d0cdf1960476313d28c9474e84305dd5.hbc: OK
+mobile/package-lock.json: OK
+evidence/uav.json: OK
+71840c26399d2a083e15bb9c420d005520a313aa96ad755853db8d93f5189da6  ../.local/recheck-export/_expo/static/js/android/AppEntry-2ccfbd956fe9b6635eea6fc8398f6857.hbc
+d9bba1a542db53f4fea811647925f6ba82a0b9b2144538b91fd14b5c6e3252ac  ../.local/recheck-export/_expo/static/js/ios/AppEntry-c6d6837b589146caaef704df4e8de969.hbc
+Lock SHA-256 202f497a58e5668d50b9186f5ee989dbcb5c80b8176fb4a5679da5f51e703148
+7 direct, 712 locked paths
+Counter({'verified': 702, 'optional absent': 10})
+Counter({'lock and installed manifest': 700, 'lock only': 10, 'legacy licenses and LICENSE': 2})
+Counter({'MIT': 601, 'ISC': 49, 'BSD-3-Clause': 13, 'Apache-2.0': 11, 'BlueOak-1.0.0': 10, 'BSD-2-Clause': 7, '(MIT OR CC0-1.0)': 2, 'Unlicense': 2, 'MPL-2.0': 2, 'Python-2.0': 1, 'CC-BY-4.0': 1, '0BSD': 1, '(BSD-3-Clause OR GPL-2.0)': 1, '(BSD-2-Clause OR MIT OR Apache-2.0)': 1})
+baseline mIoU 0.12305555277134872 common mIoU 0.12305555277134872 accuracy 0.46698404947916666
+skip mIoU 0.19709408123098543 common mIoU 0.19709408123098543 accuracy 0.527099609375
+01_classical_thresholding mIoU 0.11076520475593862 common mIoU 0.14241240611477826 accuracy 0.46051106770833333
+05_segformer mIoU 0.0991894186227938 common mIoU 0.141699169461134 accuracy 0.23548828125
+GT pixels by ID [0, 0, 27879, 0, 64735, 101835, 73306, 987, 2745, 342913]

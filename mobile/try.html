@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FloodSense · Browser test</title>
+<link rel="stylesheet" href="/theme.css">
+<style>
+body{max-width:580px;margin:auto;padding:28px 18px}
+section{margin:16px 0;overflow-wrap:anywhere}
+h1,h2{font-size:28px;letter-spacing:-1px;line-height:1.12;margin:12px 0}
+label,small{font-size:14px;font-weight:bold}
+input,.action,#photo{margin-top:10px;display:block;width:100%}
+#sample{margin:12px 0}
+img{width:100%;border-radius:14px}
+#mask{border:9px solid var(--forest)}
+p{color:var(--muted);line-height:1.5}
+#privacy,#actions p{background:var(--mint);padding:14px;font-size:14px;border-radius:14px}
+#actions small{display:block;font-weight:600;margin-top:8px;color:var(--forest)}
+#legend{display:flex;gap:10px;flex-wrap:wrap}
+#legend span{border-left:9px solid;padding-left:6px;font-size:14px}
+</style>
+<div class="wordmark"><span class="mark" aria-hidden="true">≋</span><span>FloodSense<b>.</b></span></div>
+<p>Research prototype · No emergency use</p>
+<section id="login" class="panel">
+<div class="eyebrow">Field workspace</div>
+<h1>Sign in</h1>
+<p>Review aerial images and draft situation reports.</p>
+<label>Username<input readonly value="preview"></label>
+<label>Temporary password<input id="password" type="password" autocomplete="off"></label>
+<button class="action" id="enter">Continue →</button>
+</section>
+<p id="status" role="status"></p>
+<section id="controls" class="panel" hidden>
+<div class="eyebrow">Scene review</div>
+<h2>Choose a scene</h2>
+<button class="action" id="sample">Try FloodNet 10169</button>
+<label>Or choose a public JPEG or PNG<input id="file" type="file" accept="image/jpeg,image/png"></label>
+<img id="photo" hidden alt="Photo to upload">
+<button class="action" id="send" disabled>Save and send</button>
+<button class="action secondary" id="exit">Sign out</button>
+</section>
+<p id="privacy"><strong>Private Wi-Fi test · Browser</strong><br>Unencrypted HTTP. Use a throwaway password and public photo only. Test coordinates 0, 0. No GPS or offline queue.</p>
+<section id="results" class="panel" hidden>
+<div class="eyebrow">Scene review</div>
+<h2>Image estimates</h2><p id="method"></p><img id="mask" alt="Predicted segmentation mask"><div id="legend"></div>
+<h2>Draft SITREP</h2><p id="text"></p><strong>General public guidance · cited paraphrases</strong><div id="actions"></div>
+</section>
+<section class="panel" id="history" hidden><h2>Session history</h2><div id="list"></div></section>
+<script src="/try.js"></script></html>

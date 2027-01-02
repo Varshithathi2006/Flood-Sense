@@ -1,0 +1,11 @@
+✔ HTTP preview limited to canonical private IPv4 and port 8081 (0.599209ms)
+✔ durability, owner separation, reconnect and replay (7.135625ms)
+✔ auth failures and server errors keep the original ID and location for retry (3.572125ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 46.613417
